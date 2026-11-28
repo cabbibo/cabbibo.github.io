@@ -23,11 +23,10 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 Newsreader,Georgia,serif;font-optical-sizing:auto;overflow-x:clip}
 .m{font-style:italic}
 sup{line-height:0}
-.bar{position:sticky;top:0;z-index:5;height:56px;background:var(--bg);border-bottom:1px solid transparent;transition:border-color .6s}
-body.bar-on .bar{border-bottom-color:var(--line)}
-.bar canvas{opacity:0;transition:opacity .8s}
-body.bar-on .bar canvas{opacity:1;transition-delay:1.6s}
-body.bar-on .bar{transition-delay:1.6s}
+.bar{position:sticky;top:0;z-index:5;height:56px;background:var(--bg)}
+.bar canvas{visibility:hidden}
+body.bar-on .bar canvas{visibility:visible}
+#dock{position:fixed;left:0;top:0;height:0;border-top:1.5px solid var(--ink);z-index:6;pointer-events:none;display:none;transform-origin:left center}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .map{padding:12vh 0 8vh}
 .sy{display:block;font-weight:300;font-size:64px;line-height:1;margin-bottom:6px}
@@ -149,6 +148,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 </style>
 </head>
 <body>
+<div id="dock"></div>
 <header class="bar"><canvas id="ov" aria-label="Timeline overview. Tap to jump."></canvas></header>
 
 <h1 class="vh">e to the i pi plus one equals zero</h1>
@@ -665,7 +665,7 @@ const STAGES={
 };
 const LAYERS=[...new Set(Object.values(STAGES).flatMap(s=>s.on))];
 const L={};LAYERS.forEach(l=>L[l]=0);
-let symNow='1',stage='apples2',stageT0=performance.now(),lastZ=null,lastMH=null,lastAR=[[0,2]],lastTH={k:-2,n:2},lastCM='add',lastDL=['e'],lastOP='×1',lastBase=10,lastSym='1';
+let dock='canvas',lastOy=0,symNow='1',stage='apples2',stageT0=performance.now(),lastZ=null,lastMH=null,lastAR=[[0,2]],lastTH={k:-2,n:2},lastCM='add',lastDL=['e'],lastOP='×1',lastBase=10,lastSym='1';
 
 /* ---------- canvas ---------- */
 const CVS=[...document.querySelectorAll('.stage canvas')];let cv=CVS[0],g=cv.getContext('2d'),W=0,H=0,dpr=1,snap=true;
@@ -875,16 +875,16 @@ function draw(time,dt){
     for(let n=0;n<3;n++){const sp=150*Math.pow(10,f)/Math.pow(10,n);if(sp<6)continue;const al=clamp((sp-6)/14,0,1),r=n===0?3.2:n===1?2.2:1.4;g.save();g.globalAlpha*=al;g.fillStyle=C.ink;
       for(let k=-Math.ceil(cx/sp);k*sp<=cx;k++){g.beginPath();g.arc(cx+k*sp,oy,r,0,TAU);g.fill()}g.restore()}
     dot(cx,oy,4.5,C.b);tx('×'+Math.round(Math.pow(10,L)).toLocaleString('en-US'),W-14,22,C.mute,'right','14px '+sans)});
-  A('prise',()=>{const t=reduce?9:tsec,e=ease((t-1.4)/1.2),y=oy-(oy+2)*e;ln(0,y,W,y,C.ink,1.5-e*.5);
-    const a=1-ease((t-1.3)/.6);if(a>0){g.save();g.globalAlpha*=a;for(const[v,l]of[[0,'0'],[1,'1'],[-2,'−2']]){dot(X(v),oy,3.5,C.mute)}g.restore()}});
+  A('prise',()=>{lastOy=oy;const t=reduce?9:tsec;if(dock==='canvas')ln(0,oy,W,oy,C.ink,1.5);
+    const a=1-ease((t-.3)/.6);if(a>0){g.save();g.globalAlpha*=a;for(const[v,l]of[[0,'0'],[1,'1'],[-2,'−2']]){dot(X(v),oy,3.5,C.mute)}g.restore()}});
   A('symfly',()=>{const sy=lastSym,t=reduce?9:tsec,e=ease((t-1.1)/.9),sz=110-80*e,y=H*.5-(H*.5+10)*e;g.save();g.globalAlpha*=1-e*.8;
     tx(sy,W/2,y,C.ink,'center',(sy==='i'||sy==='e'?'italic ':'')+'300 '+sz+'px Newsreader,Georgia,serif');g.restore()});
-  A('pline',()=>{const t=stage==='pline'?(reduce?9:tsec):9,d=Math.max(7,40*Math.pow(.5,t*1.2)),n=Math.min(Math.floor(W/2/d),Math.floor(t*14)+1);g.fillStyle=C.ink;for(let k=-n;k<=n;k++){g.beginPath();g.arc(W/2+k*d,oy,2,0,TAU);g.fill()}const e=0,h=0;
+  A('pline',()=>{if(dock!=='canvas')return;const t=stage==='pline'?(reduce?9:tsec):9,d=Math.max(7,40*Math.pow(.5,t*1.2)),n=Math.min(Math.floor(W/2/d),Math.floor(t*14)+1);g.fillStyle=C.ink;for(let k=-n;k<=n;k++){g.beginPath();g.arc(W/2+k*d,oy,2,0,TAU);g.fill()}const e=0,h=0;
     if(e>.98){g.save();g.globalAlpha*=.5+.5*Math.sin(time*1.6);arrowHead(W-10,oy,1,0,C.mute);arrowHead(10,oy,-1,0,C.mute);g.restore()}});
   A('pdots',()=>{const st0=Math.pow(10,Math.ceil(Math.log10(16/s))),x0=cam.cx-W/2/s,x1=cam.cx+W/2/s;
     for(const[step,al]of[[st0,1],[st0/10,clamp((s*st0/10-3)/9,0,1)]]){if(al<=0)continue;g.save();g.globalAlpha*=al;g.fillStyle=C.ink;
       for(let k=Math.ceil(x0/step);k*step<=x1;k++){g.beginPath();g.arc(X(k*step),oy,step===st0?2.4:1.6,0,TAU);g.fill()}g.restore()}});
-  A('pnames',()=>{const t=reduce?9:tsec;g.save();g.globalAlpha*=.25;g.fillStyle=C.ink;for(let x=4;x<W;x+=7){g.beginPath();g.arc(x,oy,1.3,0,TAU);g.fill()}g.restore();
+  A('pnames',()=>{if(dock!=='canvas')return;const t=reduce?9:tsec;g.save();g.globalAlpha*=.25;g.fillStyle=C.ink;for(let x=4;x<W;x+=7){g.beginPath();g.arc(x,oy,1.3,0,TAU);g.fill()}g.restore();
     [[0,'0'],[1,'1'],[-2,'−2'],[.5,'½'],[R2,'√2'],[PI,'π']].forEach(([v,l],i)=>{const a=ease((t-.3-i*.4)/.4);if(a<=0)return;g.save();g.globalAlpha*=a;dot(X(v),oy,4.5,C.b);tx(l,X(v),oy-20-(1-a)*8,C.b,'center',l==='π'||l==='√2'?serif(17):'14px '+sans);g.restore()})});
   A('pmoves',()=>{const per=1.4,cyc=4*per+2,t=reduce?cyc:(tsec%cyc),k=Math.min(4,Math.floor(t/per)),f=k<4?ease((t-k*per)/per):1;let x,y;
     const P=[[2,0],[-2,0],[1,0],[2,0],[0,2]];
@@ -1164,7 +1164,7 @@ const vis=new Set();const iotl=new IntersectionObserver(es=>{const was=running;e
 const beats=[...document.querySelectorAll('.beat')],SECS=[...document.querySelectorAll('section.ch')],PROGS=SECS.map(x=>x.querySelector('.prog')),OLS=SECS.map(x=>x.querySelector('.beats'));
 beats.forEach(b=>{const sc=b.closest('section.ch');b._ch=+sc.dataset.i;b._pro=!!sc.dataset.pro;let p=sc.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('part')))p=p.previousElementSibling;b._part=p?{'part-one':'1','part-zero':'0','part-i':'i','part-pi':'π','part-e':'e'}[p.id]:''});const firstOf=SECS.map((x,i)=>beats.find(b=>b._ch===i)),lastOf=SECS.map((x,i)=>[...beats].reverse().find(b=>b._ch===i));
 let curYear=-9999,lastY=-9999;beats.forEach(b=>{if(b.dataset.y)lastY=+b.dataset.y;b._y=lastY});
-let active=null,sq=0,maxB=-1;const LMon=new Set(),barIdx=beats.findIndex(b=>b.dataset.bar);
+let active=null,sq=0,maxB=-1;const LMon=new Map(),barIdx=beats.findIndex(b=>b.dataset.bar);
 function onScroll(){sq=0;const vh=innerHeight,wide=innerWidth>=900,line=wide?vh*.55:vh*.68;let cur=beats[0];
   for(const b of beats){if(b.getBoundingClientRect().top<line)cur=b;else break}
   let cc=0;SECS.forEach((x,i)=>{if(x.querySelector('.stage').getBoundingClientRect().top<vh*.92)cc=i});
@@ -1173,8 +1173,8 @@ function onScroll(){sq=0;const vh=innerHeight,wide=innerWidth>=900,line=wide?vh*
   if(CVS[cc]!==cv){useCanvas(CVS[cc]);stage='';}
   if(eff.dataset.sym&&eff.dataset.sym!==symNow){symNow=eff.dataset.sym;stageT0=performance.now()}
   if(eff.dataset.s!==stage){stage=eff.dataset.s;stageT0=performance.now()}
-  const bi=beats.indexOf(cur);if(bi>maxB){maxB=bi;beats.slice(0,bi+1).forEach(b=>{if(b.dataset.sym)LMon.add(b.dataset.sym)});drawOv()}
-  document.body.classList.toggle('bar-on',bi>=barIdx);
+  const bi=beats.indexOf(cur);if(bi>maxB){maxB=bi;const now=performance.now();beats.slice(0,bi+1).forEach(b=>{const sy=b.dataset.sym;if(sy&&!LMon.has(sy))LMon.set(sy,now+(reduce||b!==cur?0:1900))});ovLoop()}
+  const want=bi>=barIdx;if(want&&(dock==='canvas'||dock==='down'))fly(true);else if(!want&&(dock==='bar'||dock==='up'))fly(false);
   if(cur.dataset.s==='pzoom'){const r=cur.getBoundingClientRect();st.zpT=clamp((line-r.top)/(vh*.9),0,1.4)}
   if(eff._y!==curYear||ovs.lastB!==eff){curYear=eff._y;ovs.lastB=eff;setOv(eff)}
   OLS.forEach((ol,i)=>{const r=ol.getBoundingClientRect();PROGS[i].style.height=Math.max(0,Math.min(r.height,line-r.top))+'px'})}
@@ -1191,22 +1191,40 @@ const ovs={w0:FULL[0],w1:FULL[1],y:FULL[0],tw0:FULL[0],tw1:FULL[1],ty:FULL[0],q:
 const OL=110,ORm=18,xIn=(y,w0,w1)=>OL+(y-w0)/(w1-w0)*(OW-ORm-OL);
 const fmtY=y=>y<0?Math.round(-y)+' BC':''+Math.round(y);
 function setOv(b){ovs.part=b._pro?'':b._part;const w=winOf(b._ch);ovs.tw0=w[0];ovs.tw1=w[1];ovs.ty=b._y<=-5000?w[0]:b._y;ovs.lab=b._pro?'':b._y<=-5000?'counting':(nodes.find(n=>n.y===b._y)||{}).d||'';if(!ovs.q)ovs.q=requestAnimationFrame(ovTick)}
+const dockEl=$('dock');let dockRaf=0;
+const backOut=k=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
+function lineRects(){const c=cv.getBoundingClientRect(),b=ov.getBoundingClientRect();return[{x:c.left,w:c.width,y:c.top+(lastOy||c.height/2),t:1.5},{x:b.left+OL,w:OW-ORm-OL,y:b.top+22,t:1}]}
+function fly(up){cancelAnimationFrame(dockRaf);const[a,b]=lineRects(),from=up?a:b,to=up?b:a;dock=up?'up':'down';
+  if(!up){document.body.classList.remove('bar-on');ovs.lockT=0}
+  const put=e=>{dockEl.style.left=(from.x+(to.x-from.x)*e)+'px';dockEl.style.width=Math.max(0,from.w+(to.w-from.w)*e)+'px';dockEl.style.top=(from.y+(to.y-from.y)*e)+'px';dockEl.style.borderTopWidth=(from.t+(to.t-from.t)*Math.min(1,e))+'px'};
+  put(0);dockEl.style.display='block';const t0=performance.now(),dur=reduce?1:720;
+  const step=now=>{const k=Math.min(1,(now-t0)/dur);put(up?backOut(k):ease(k));
+    if(k<1){dockRaf=requestAnimationFrame(step);return}
+    if(up){dock='bar';document.body.classList.add('bar-on');ovs.lockT=reduce?0:performance.now();drawOv();dockEl.style.display='none';ovLoop()}
+    else{dock='canvas';requestAnimationFrame(()=>{dockEl.style.display='none'})}};
+  dockRaf=requestAnimationFrame(step)}
+function ovLoop(){if(ovs.lq)return;const tick=()=>{ovs.lq=0;drawOv();const now=performance.now();let busy=ovs.lockT&&now-ovs.lockT<950;for(const t of LMon.values())if(now<t+700)busy=true;if(busy)ovs.lq=requestAnimationFrame(tick)};ovs.lq=requestAnimationFrame(tick)}
 function ovTick(){ovs.q=0;const k=reduce?1:.12;ovs.w0+=(ovs.tw0-ovs.w0)*k;ovs.w1+=(ovs.tw1-ovs.w1)*k;ovs.y+=(ovs.ty-ovs.y)*k;drawOv();
   if(Math.abs(ovs.tw0-ovs.w0)+Math.abs(ovs.tw1-ovs.w1)+Math.abs(ovs.ty-ovs.y)>.05)ovs.q=requestAnimationFrame(ovTick)}
 function sizeOv(){const r=ov.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);OW=r.width;OH=r.height;ov.width=Math.round(OW*d);ov.height=Math.round(OH*d);og.setTransform(d,0,0,d,0,0);drawOv()}
-function drawOv(){if(!OW)return;const{w0,w1}=ovs,y=24,ym=48;og.clearRect(0,0,OW,OH);
-  og.fillStyle=C.ink;og.font=serif(17,1);og.textAlign='left';og.textBaseline='middle';og.fillText(ovs.lab||'',16,OH/2-2);
-  og.strokeStyle=C.mute;og.lineWidth=1;og.beginPath();og.moveTo(OL,y);og.lineTo(OW-ORm,y);og.stroke();
-  const span=w1-w0,px=OW-ORm-OL,steps=[1,2,5,10,20,25,50,100,200,250,500,1000];let st2=steps.find(v=>v/span*px>=62)||1000;
-  og.fillStyle=C.mute;og.font='12px '+sans;og.textAlign='center';
-  for(let v=Math.ceil(w0/st2)*st2;v<=w1;v+=st2){const x=xIn(v,w0,w1);og.fillRect(x-.5,y-3,1,6);og.fillText(fmtY(v),x,10)}
-  og.fillStyle=C.ink;for(const n of nodes){if(n.y<w0||n.y>w1)continue;og.fillRect(xIn(n.y,w0,w1)-.75,y-6,1.5,12)}
-  og.fillStyle=C.b;og.beginPath();og.arc(xIn(clamp(ovs.y,w0,w1),w0,w1),y,5,0,TAU);og.fill();
-  og.strokeStyle=C.line;og.beginPath();og.moveTo(OL,ym);og.lineTo(OW-ORm,ym);og.stroke();
+function drawOv(){if(!OW)return;const{w0,w1}=ovs,y=22,ym=50,now=performance.now();og.clearRect(0,0,OW,OH);
+  const lk=ovs.lockT?clamp((now-ovs.lockT)/900,0,1):1,lab=clamp((lk-.55)/.35,0,1),px=OW-ORm-OL,span=w1-w0;
+  og.save();og.globalAlpha=lab;og.fillStyle=C.ink;og.font=serif(17,1);og.textAlign='left';og.textBaseline='middle';og.fillText(ovs.lab||'',16,OH/2-2);og.restore();
+  og.strokeStyle=C.ink;og.lineWidth=1;og.beginPath();og.moveTo(OL,y);og.lineTo(OW-ORm,y);og.stroke();
+  if(lk<.7){const xr=OL+px*Math.min(1,lk/.6);og.strokeStyle=C.ink;og.lineWidth=3;og.beginPath();og.moveTo(Math.max(OL,xr-28),y);og.lineTo(xr,y);og.stroke()}
+  const steps=[1,2,5,10,20,25,50,100,200,250,500,1000];let st2=steps.find(v=>v/span*px>=62)||1000;
+  og.font='12px '+sans;og.textAlign='center';
+  for(let v=Math.ceil(w0/st2)*st2;v<=w1;v+=st2){const x=xIn(v,w0,w1),tk=clamp((lk-.15-(x-OL)/px*.45)/.15,0,1);if(tk<=0)continue;og.fillStyle=C.mute;og.fillRect(x-.5,y-3-(1-tk)*6,1,6);og.save();og.globalAlpha=lab;og.fillText(fmtY(v),x,9);og.restore()}
+  og.fillStyle=C.ink;for(const n of nodes){if(n.y<w0||n.y>w1)continue;const x=xIn(n.y,w0,w1),tk=clamp((lk-.2-(x-OL)/px*.45)/.15,0,1);if(tk>0){og.save();og.globalAlpha=tk;og.fillRect(x-.75,y-6,1.5,12);og.restore()}}
+  og.save();og.globalAlpha=lab;og.fillStyle=C.b;og.beginPath();og.arc(xIn(clamp(ovs.y,w0,w1),w0,w1),y,5,0,TAU);og.fill();
+  og.strokeStyle=C.line;og.lineWidth=1;og.beginPath();og.moveTo(OL,ym);og.lineTo(OW-ORm,ym);og.stroke();
   const b0=xIn(w0,FULL[0],FULL[1]),b1=xIn(w1,FULL[0],FULL[1]);og.strokeStyle=C.ink;og.lineWidth=2.5;og.beginPath();og.moveTo(b0,ym);og.lineTo(Math.max(b1,b0+3),ym);og.stroke();
-  og.fillStyle=C.b;og.beginPath();og.arc(xIn(clamp(ovs.y,FULL[0],FULL[1]),FULL[0],FULL[1]),ym,2,0,TAU);og.fill();
-  for(const[sy,yr]of LMK){if(typeof LMon!=='undefined'&&!LMon.has(sy))continue;const x=xIn(yr,FULL[0],FULL[1]),hi=ovs.part===sy;og.fillStyle=hi?C.b:C.ink;og.beginPath();og.moveTo(x,ym-4);og.lineTo(x+3.5,ym);og.lineTo(x,ym+4);og.lineTo(x-3.5,ym);og.closePath();og.fill();
-    og.font=(sy==='i'||sy==='e'?'italic ':'')+(hi?'16px':'13px')+' Newsreader,Georgia,serif';og.textAlign='center';og.textBaseline='alphabetic';og.fillText(sy,x,ym-6);og.textBaseline='middle'}}
+  og.fillStyle=C.b;og.beginPath();og.arc(xIn(clamp(ovs.y,FULL[0],FULL[1]),FULL[0],FULL[1]),ym,2,0,TAU);og.fill();og.restore();
+  for(const[sy,yr]of LMK){const t=LMon.get(sy);if(t===undefined||now<t)continue;const k=clamp((now-t)/600,0,1),hi=ovs.part===sy,dy=-9*(1-k)*Math.abs(Math.sin(k*PI*2.2)),col=hi?C.b:C.ink;
+    const xm=xIn(yr,FULL[0],FULL[1]);og.fillStyle=col;og.beginPath();og.moveTo(xm,ym-3);og.lineTo(xm+2.5,ym);og.lineTo(xm,ym+3);og.lineTo(xm-2.5,ym);og.closePath();og.fill();
+    if(yr>=w0-1&&yr<=w1+1){const x=xIn(clamp(yr,w0,w1),w0,w1);if(k<1){og.save();og.globalAlpha=1-k;og.strokeStyle=col;og.lineWidth=1;og.beginPath();og.arc(x,y,4+14*k,0,TAU);og.stroke();og.restore()}
+      og.fillStyle=col;og.beginPath();og.moveTo(x,y-5+dy);og.lineTo(x+4,y+dy);og.lineTo(x,y+5+dy);og.lineTo(x-4,y+dy);og.closePath();og.fill();
+      og.font=(sy==='i'||sy==='e'?'italic ':'')+(hi?'16px':'14px')+' Newsreader,Georgia,serif';og.textAlign='center';og.textBaseline='middle';og.fillText(sy,x,y+15+dy*.5)}}}
 const LMK=[['1',FULL[0]],['0',628],['i',1572],['π',1706],['e',1731]];
 const roov=new ResizeObserver(sizeOv);roov.observe(ov);
 const jumpTo=(el,frac)=>{const top=el.getBoundingClientRect().top+scrollY-frac;scrollTo({top,behavior:reduce?'auto':'smooth'})};
