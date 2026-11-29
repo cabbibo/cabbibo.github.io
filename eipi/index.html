@@ -228,7 +228,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="unit2"><p>So a number meant many. 2 was the first number. One was what numbers were made of, not one of them.</p>
 <details class="who"><summary><b>Chrysippus</b> c. 280–207 BC</summary><div><p>A Stoic philosopher who argued that one is a number too. It took a long time for that to catch on.</p></div></details><details class="who word"><summary><b>arithmos</b></summary><div><p>Euclid’s Greek words were <i>monas</i>, unity, and <i>arithmos</i>, number. <i>Arithmos</i> gave us arithmetic: the art of numbers.</p></div></details></li>
 <li class="beat" data-s="unitnum" data-y="630" data-d="~630"><span class="yr">~630</span><p>Centuries later, Isidore of Seville still wrote that one is the seed of number, but not a number.</p></li>
-<li class="beat" data-s="unit1" data-y="1585" data-d="1585"><span class="yr">1585</span><p>The Flemish engineer Simon Stevin said it flatly: the unit is a number.</p>
+<li class="beat" data-s="unitcut"><p>Merchants and scribes calculated with 1 all along. What lagged was the philosophy: was one a number, or only the brick numbers were built from?</p></li>
+<li class="beat" data-s="unitcut"><p>Measuring forced the question. Surveyors, engineers and merchants cut the unit into tenths and halves. Written 0.5, 1, 1.5, the unit looks like the same kind of thing as its parts.</p></li>
+<li class="beat" data-s="unit1" data-y="1585" data-d="1585"><span class="yr">1585</span><p>The Flemish engineer Simon Stevin said it flatly: the unit is a number. His argument, roughly: a part is made of the same stuff as the whole. Deny it, and you’d deny that a piece of bread is bread.</p>
 <details class="who"><summary><b>Simon Stevin</b> 1548–1620</summary><div><p>He advised on windmills, locks and ports, tutored Prince Maurice of Nassau, and planned how to flood the lowlands in an invading army’s path by opening sluices. The same year he published a 29-page booklet that taught Europe decimal fractions, the 0.5 kind, written for surveyors, wine-gaugers and merchants.</p></div></details></li>
 <li class="beat" data-s="unit1"><p>One is the idea we lay over things. No wonder it was the last to be seen as a number.</p></li>
 </ol></div></section>
@@ -720,6 +722,7 @@ const STAGES={
   ofwhat:{cam:[0,0,1,1],on:['ofwhat']},
   kmmi:{cam:[1,.35,1.3,.75],on:['kmmi']},
   noaxis:{cam:[0,0,1,1],on:['noaxis']},
+  unitcut:{cam:[.95,.4,1.05,.7],on:['axis','unitcut']},
   unithop:{cam:[2,.6,2.6,1.3],on:['ground','unithop']},
   unitnum:{cam:[2.2,.7,3,1.4],on:['ground','unitnum']},
   unit2:{cam:[1.5,.35,2,1],on:['axis','unit2']},
@@ -1103,6 +1106,10 @@ function draw(time,dt){
     for(let k=1;k<=3;k++){const y=y0-h*k/3.4;ln(x0-4,y,x0,y,C.ink);tx(''+k,x0-10,y,C.mute,'right','12px '+sans)}
     g.strokeStyle=C.a;g.lineWidth=2;g.beginPath();const pts=[0,.25,.2,.55,.5,.85];pts.forEach((v,i)=>{const x=x0+w*(i+.5)/pts.length,y=y0-h*v*.9;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
     const p=reduce?1:.6+.4*Math.sin(time*2.4);g.save();g.globalAlpha*=p;tx('?',x0-26,y0-h*.55,C.b,'center',serif(28,1));tx('?',x0+w/2,y0+24,C.b,'center',serif(24,1));g.restore()});
+  A('unitcut',()=>{const t=reduce?9:tsec,cut=ease((t-.5)/1.2),r=.32*s;
+    if(cut<.05)apple(X(1),Y(.5),r,C.apple,1,1);
+    for(let k=1;k<=10;k++){const v=k/10,x0=X(1),x1=X(v),x=x0+(x1-x0)*cut,y=Y(.5)+(Y(.12)-Y(.5))*cut;if(cut>=.05){g.save();g.translate(x,y);g.fillStyle=C.apple;g.beginPath();g.moveTo(0,0);g.arc(0,0,r*.55,-PI/2-PI/10,-PI/2+PI/10);g.closePath();g.fill();g.fillStyle=C.flesh;g.beginPath();g.moveTo(0,0);g.arc(0,0,r*.44,-PI/2-PI/10,-PI/2+PI/10);g.closePath();g.fill();g.restore()}}
+    const a=ease((t-2)/.5);if(a>0){g.save();g.globalAlpha*=a;for(const[v,l]of[[.5,'0.5'],[1.5,'1.5']])tx(l,X(v),oy+34,C.ink,'center','13px '+sans);tx('1',X(1),oy+34,C.b,'center','15px '+sans);dot(X(1),oy,5,C.b);dot(X(.5),oy,3.5,C.ink);dot(X(1.5),oy,3.5,C.ink);g.restore()}});
   A('unithop',()=>{const P=[[.8,.36],[2,.2],[3.2,.24]],t=reduce?0:tsec,k=Math.floor(t/1.3)%3,f=(t/1.3)%1;
     apple(X(P[0][0]),Y(.42),P[0][1]*s,C.apple,1,1);apple(X(P[1][0]),Y(.42),P[1][1]*s,C.apple,1,1);
     const mx=X(P[2][0]),my=Y(.42),mr=P[2][1]*s;apple(mx,my,mr,'',1,1);g.save();g.fillStyle='#8a6a3a';g.globalAlpha=.5;g.beginPath();g.arc(mx,my,mr,0,TAU);g.fill();g.globalAlpha=.8;g.fillStyle='#7d8a6a';for(const[a,d,r]of[[.4,.4,.16],[2.2,.5,.12],[4,.3,.1]]){g.beginPath();g.arc(mx+Math.cos(a)*mr*d,my+Math.sin(a)*mr*d,mr*r,0,TAU);g.fill()}g.restore();
