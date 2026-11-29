@@ -109,6 +109,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 .chap::before{content:"";position:absolute;left:58px;top:.6em;width:17px;height:1px;background:var(--ink)}
 .chap h2{margin:0;font-weight:300;font-size:clamp(34px,9vw,46px);line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
 .wt{font-size:28px;font-style:italic;line-height:1.1;margin:0 0 6px!important}
+.beat.mini{margin-top:6svh}
+.beat.mini::before{display:none}
+.mh{font-size:clamp(40px,11vw,76px)!important;font-weight:300;line-height:1;letter-spacing:-.02em}
 .beat.recap{padding-left:0;margin:8svh 0 32svh}
 .beat.recap::before{display:none}
 .rc{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:30px 4px 30px 86px}
@@ -170,7 +173,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="peq" data-all="1"><p>Five symbols, four thousand years. Here’s the whole journey.</p></li>
 </ol></div></section>
 <div class="wrap"><section class="map"><p>Each came from a different problem, in a different century. The same arithmetic now runs audio filters, shaders, phone radios and quantum physics.</p>
-<div class="road" id="road"><div class="rp"><a class="rs" href="#part-one">1</a><ol><li><a href="#ch-one">What’s a number?</a></li><li><a href="#ch-names">Names for numbers</a></li><li><a href="#ch-unit">The unit step</a></li></ol></div><div class="rp"><a class="rs" href="#part-zero">0</a><ol><li><a href="#ch-zero">Zero</a></li></ol></div><div class="rp"><a class="rs" href="#interlude">→</a><ol><li><a href="#ch-moves">Places to moves</a></li></ol></div><div class="rp"><a class="rs m" href="#part-i">i</a><ol><li><a href="#ch-negatives">Negatives</a></li><li><a href="#ch-between">Between</a></li><li><a href="#ch-gaps">Gaps within gaps</a></li><li><a href="#ch-quarter">A quarter turn</a></li><li><a href="#ch-ladder">The ladder</a></li></ol></div><div class="rp"><a class="rs" href="#part-pi">π</a><ol><li><a href="#ch-beyond">Gaps between the gaps</a></li></ol></div><div class="rp"><a class="rs m" href="#part-e">e</a><ol><li><a href="#ch-forever">Forever</a></li><li><a href="#ch-growth">Growth turns</a></li><li><a href="#ch-sequency">Sequency and simultaneity</a></li></ol></div></div>
+<div class="road" id="road"><div class="rp"><a class="rs" href="#part-one">1</a><ol><li><a href="#ch-one">What’s a number?</a></li><li><a href="#ch-names">Names for numbers</a></li><li><a href="#ch-unit">The unit step</a></li></ol></div><div class="rp"><a class="rs" href="#part-zero">0</a><ol><li><a href="#ch-zero">Zero</a></li></ol></div><div class="rp"><a class="rs m" href="#part-i">i</a><ol><li><a href="#ch-negatives">Negatives</a></li><li><a href="#ch-between">Between</a></li><li><a href="#ch-gaps">Gaps within gaps</a></li><li><a href="#ch-quarter">A quarter turn</a></li><li><a href="#ch-ladder">The ladder</a></li></ol></div><div class="rp"><a class="rs" href="#part-pi">π</a><ol><li><a href="#ch-beyond">Gaps between the gaps</a></li></ol></div><div class="rp"><a class="rs m" href="#part-e">e</a><ol><li><a href="#ch-forever">Forever</a></li><li><a href="#ch-growth">Growth turns</a></li><li><a href="#ch-sequency">Sequency and simultaneity</a></li></ol></div></div>
 </section></div>
 
 <header class="part" id="part-one"><p class="pl">Part one</p><p class="sym">1</p><p class="pv">So what’s a number?</p></header>
@@ -256,16 +259,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="born2"><p class="wt">So.</p><p>Back to the old project: can we give every point on the line a name? The rest of the story is that question.</p></li>
 <li class="beat recap" data-s="born2"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Write any number with ten digits, using empty places.</li><li>Say “none”, and calculate with it.</li><li>Leave a number as it is: +0.</li><li>Draw the number line.</li></ul><p class="rk">This opened</p><p>Place-value writing: any number from ten symbols, which made working out sums by hand practical.</p><div class="kit"><span class=""><b>+1</b> count</span><span class="new"><b>+0</b> nothing</span></div></div></li>
 </ol></div></section>
-<header class="part" id="interlude"><p class="pl">Interlude</p><p class="sym ititle">Places to moves</p></header>
-<section class="ch" data-i="5" id="ch-moves"><div class="tl"><div class="stage"><canvas></canvas></div>
-<ol class="beats"><div class="prog"></div>
-<li class="beat" data-s="igap"><p>Back to the question from the start: how do you make a line out of points?</p></li>
-<li class="beat" data-s="igap"><p>Naming points can’t do it. There are always more, and always gaps between them.</p></li>
-<li class="beat" data-s="isweep"><p>So stop thinking of a number as a place. Think of it as a move: a step, a stretch, a turn.</p></li>
-<li class="beat" data-s="isweep"><p>A move doesn’t need every point named. It carries you across the line, gaps and all.</p></li>
-</ol></div></section>
 <header class="part" id="part-i"><p class="pl">Part three</p><p class="sym m">i</p><p class="pv">Name more of the line: the other side, the in-between, the gaps. Then leave the line for the plane, to find a number that times itself makes −1.</p></header>
-<section class="ch" data-i="6" id="ch-negatives"><header class="div"><p class="rn">I.</p><h2>Negatives</h2><p class="pv">Numbers counted things. What happens when you take away more than you have?</p></header>
+<section class="ch" data-i="5" id="ch-negatives"><header class="div"><p class="rn">I.</p><h2>Negatives</h2><p class="pv">Numbers counted things. What happens when you take away more than you have?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="takeok"><p>Taking away makes sense now. Four take away two is two. Two take away two is zero.</p></li>
@@ -276,7 +271,12 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="add"><p>Adding two is two steps right along the apple line.</p></li>
 <li class="beat" data-s="sub"><p>Taking three is three steps left. Nothing stops you at zero. You land on −1.</p></li>
 <li class="beat" data-s="negs"><p>Negative numbers build the other side of the line. Three from two is possible now: −1.</p></li>
-<li class="beat" data-s="plus2"><p>Here’s that shift from places to moves, for real: a number as a move. +2 is two steps right, wherever you start.</p></li>
+<li class="beat mini" data-s="igap"><p class="mh">Places → moves</p></li>
+<li class="beat" data-s="igap"><p>Back to the question from the start: how do you make a line out of points? Naming them can’t do it. There are always more, and always gaps.</p></li>
+<li class="beat" data-s="isweep"><p>So stop thinking of a number as a place. Think of it as a move. A move doesn’t need every point named. It carries you across the line, gaps and all.</p></li>
+<li class="beat" data-s="rel"><p>−3 isn’t a thing. It’s a relation: three to the left of wherever you are. From 5 to 2, or from 1 to −2.</p></li>
+<li class="beat" data-s="rel"><p>A number can be a relation between two places, not a place itself. A debt is like that: what you owe, measured from what you have.</p></li>
+<li class="beat" data-s="plus2"><p>+2 is two steps right, wherever you start.</p></li>
 <li class="beat" data-s="minus3"><p>−3 is three steps left.</p></li>
 <li class="beat" data-s="negs"><p>So that’s where negative numbers come from.</p><details class="who word"><summary><b>negative</b></summary><div><p>From Latin <i>negare</i>, to deny.</p></div></details></li>
 <li class="beat" data-s="negs" data-y="1544" data-d="1544"><span class="yr">1544</span><p>Plenty of people hated this. Michael Stifel called them absurd numbers.</p>
@@ -311,7 +311,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <p class="rk">Now we can</p><ul class="can"><li>Owe things: debts, temperatures below zero, steps behind the start.</li><li>Solve <i>x</i> + 3 = 1.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class="new"><b>+</b> step</span><span class="new"><b>×</b> stretch</span><span class="new"><b>×1</b> do nothing</span><span class="new"><b>×−1</b> flip</span></div><p class="nx">Each new kind of number will add a move the old ones couldn’t make.</p></div></li>
 
 </ol></div></section>
-<section class="ch" data-i="7" id="ch-between"><header class="div"><p class="rn">II.</p><h2>Between</h2><p class="pv">The line only stops at whole numbers. What lives in between?</p></header>
+<section class="ch" data-i="6" id="ch-between"><header class="div"><p class="rn">II.</p><h2>Between</h2><p class="pv">The line only stops at whole numbers. What lives in between?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="between"><p class="wt">Wait.</p><p>The apple line only stops at whole numbers. What’s between 0 and 1?</p></li>
@@ -329,7 +329,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 
 <li class="beat recap" data-s="frac"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Share evenly: half an apple, a third of a day.</li><li>Measure parts of a unit.</li><li>Solve 2<i>x</i> = 1.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class=""><b>+</b> step</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class="new"><b>×½</b> cut</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="8" id="ch-gaps"><header class="div"><p class="rn">III.</p><h2>Gaps within gaps</h2><p class="pv">Fractions seem to fill the line. They don’t quite.</p></header>
+<section class="ch" data-i="7" id="ch-gaps"><header class="div"><p class="rn">III.</p><h2>Gaps within gaps</h2><p class="pv">Fractions seem to fill the line. They don’t quite.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="frac"><p>Fractions seem to fill everything. Surely that’s every number.</p></li>
@@ -357,7 +357,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 
 <li class="beat recap" data-s="filled"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Measure any diagonal, any length you can draw.</li><li>Solve <i>x</i>² = 2.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class=""><b>+</b> step</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class="new"><b>√</b> fill</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="9" id="ch-quarter"><header class="div"><p class="rn">IV.</p><h2>A quarter turn</h2><p class="pv">Every number times itself lands on the positive side. What could land on −1?</p></header>
+<section class="ch" data-i="8" id="ch-quarter"><header class="div"><p class="rn">IV.</p><h2>A quarter turn</h2><p class="pv">Every number times itself lands on the positive side. What could land on −1?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="sq3m"><p>Squaring a number is doing its move twice. ×3, then ×3 again: ×9. So 3² = 9.</p></li>
@@ -401,7 +401,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 
 <li class="beat recap" data-s="cx"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Treat a turn as a number.</li><li>Solve <i>x</i>² = −1, and finish Bombelli’s cubic.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class=""><b>+</b> step</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class=""><b>√</b> fill</span><span class=""><b>π</b> beyond roots</span><span class="new"><b>×i</b> turn</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="10" id="ch-ladder"><header class="div"><p class="rn">V.</p><h2>The ladder</h2><p class="pv">Each new kind of number answered an impossible equation. Does that ever stop?</p></header>
+<section class="ch" data-i="9" id="ch-ladder"><header class="div"><p class="rn">V.</p><h2>The ladder</h2><p class="pv">Each new kind of number answered an impossible equation. Does that ever stop?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="r1"><p><i>x</i> + 3 = 1 was impossible. Negatives made it possible: −2.</p></li>
@@ -422,7 +422,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat recap" data-s="roots"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Solve every polynomial equation. No impossible ones are left.</li></ul><p class="rk">This opened</p><p>Numbers in the plane, which engineers use for alternating current and radio, audio filters and shaders, and which quantum physics is written in.</p><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class=""><b>+</b> step</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class=""><b>√</b> fill</span><span class=""><b>π</b> beyond roots</span><span class=""><b>×i</b> turn</span><span class="new"><b>✓</b> complete</span></div></div></li>
 </ol></div></section>
 <header class="part" id="part-pi"><p class="pl">Part four</p><p class="sym">π</p><p class="pv">Points on the line we can barely name. And most we never can.</p></header>
-<section class="ch" data-i="11" id="ch-beyond"><div class="tl"><div class="stage"><canvas></canvas></div>
+<section class="ch" data-i="10" id="ch-beyond"><div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="algline"><p>Every number so far answers a polynomial. −2 answers <i>x</i> + 3 = 1. ½ answers 2<i>x</i> = 1. √2 answers <i>x</i>² = 2. <i>i</i> answers <i>x</i>² = −1.</p></li>
 <li class="beat" data-s="algline"><p>Scatter the answers of lots of polynomials on the line. They seem to be everywhere.</p></li>
@@ -444,7 +444,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat recap" data-s="dartzoom"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Name numbers that no polynomial can reach.</li><li>Close the two-thousand-year question of squaring the circle.</li><li>Say where a dart thrown at the line almost surely lands.</li><li>Prove that most of the line can never be named.</li></ul><p class="rk">This opened</p><p>The study of transcendental numbers, and through Cantor, the idea that some infinities are bigger than others.</p><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class=""><b>+</b> step</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class=""><b>√</b> fill</span><span class="new"><b>π</b> beyond roots</span></div></div></li>
 </ol></div></section>
 <header class="part" id="part-e"><p class="pl">Part five</p><p class="sym m">e</p><p class="pv">Growth that never stops, and the turn that ties everything together.</p></header>
-<section class="ch" data-i="12" id="ch-forever"><header class="div"><p class="rn">I.</p><h2>Forever</h2><p class="pv">Recipes that never end, and what they make.</p></header>
+<section class="ch" data-i="11" id="ch-forever"><header class="div"><p class="rn">I.</p><h2>Forever</h2><p class="pv">Recipes that never end, and what they make.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="comp1"><p>What if the recipe never ends?</p></li>
@@ -471,7 +471,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 
 <li class="beat recap" data-s="halves"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Describe growth that feeds on itself: interest, populations, cooling.</li><li>Add up recipes that never end.</li><li>Draw shapes that repeat forever, like the Mandelbrot set.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class=""><b>+</b> step</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class=""><b>√</b> fill</span><span class=""><b>π</b> beyond roots</span><span class=""><b>×i</b> turn</span><span class=""><b>✓</b> complete</span><span class="new"><b>…</b> forever</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="13" id="ch-growth"><header class="div"><p class="rn">II.</p><h2>Growth turns</h2><p class="pv">What happens when growth gets pushed sideways.</p></header>
+<section class="ch" data-i="12" id="ch-growth"><header class="div"><p class="rn">II.</p><h2>Growth turns</h2><p class="pv">What happens when growth gets pushed sideways.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="grow"><p>Back to <i>e<sup>x</sup></i>, pushed by its own size. The bigger it gets, the harder the push.</p></li>
@@ -489,7 +489,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 
 <li class="beat recap" data-s="fourier"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Write turning with <i>e</i>: <i>e<sup>iθ</sup></i>.</li><li>Build waves and sounds out of spinning arrows.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+0</b> nothing</span><span class=""><b>+</b> step</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class=""><b>√</b> fill</span><span class=""><b>π</b> beyond roots</span><span class=""><b>×i</b> turn</span><span class=""><b>✓</b> complete</span><span class=""><b>…</b> forever</span><span class="new"><b>eⁱᶿ</b> spin</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="14" id="ch-sequency"><header class="div"><p class="rn">III.</p><h2>Sequency and simultaneity</h2><p class="pv">An arrow, a circle, and a novel about time.</p></header>
+<section class="ch" data-i="13" id="ch-sequency"><header class="div"><p class="rn">III.</p><h2>Sequency and simultaneity</h2><p class="pv">An arrow, a circle, and a novel about time.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="arrow" data-y="1974" data-d="1974"><span class="yr">1974</span><p><i>e</i> to a real power: an arrow. Time as a line. Sequency.</p></li>
@@ -610,6 +610,7 @@ const STAGES={
   cantor:{cam:[0,0,1,1],on:['cantor']},
   moldy:{cam:[3,.6,3.2,1.3],on:['ground','moldy']},
   moldy2:{cam:[3,.6,3.2,1.3],on:['ground','moldy'],join:1},
+  rel:{cam:[1.5,.4,4.6,1.3],on:['axis','neg','rel']},
   zshift:{cam:[1,.35,4,1.2],on:['zshift']},
   roman1:{cam:[0,0,1,1],on:['roman'],rv:1},
   roman2:{cam:[0,0,1,1],on:['roman'],rv:2},
@@ -957,6 +958,8 @@ function draw(time,dt){
       for(const[a,d,r]of[[.4,.4,.16],[2.2,.5,.12],[4,.3,.1],[5.3,.55,.09]]){g.beginPath();g.arc(mx+Math.cos(a)*mr*d,my+Math.sin(a)*mr*d,mr*r,0,TAU);g.fill()}g.restore();
     if(!S.join){const a=ease((t-.5)/.4);g.save();g.globalAlpha*=a;tx('≠',X(3),Y(.5),C.b,'center',serif(34));g.restore()}
     else{const ly=Y(.42)-.4*s-18;floats(P.map(([x],i)=>[X(x),ly,'1',1.2+i*.15]),[X(2.95),ly,'5',2.3,C.b],t)}});
+  A('rel',()=>{const c=reduce?0:tsec/2.6,k=Math.floor(c)%2,f=c-Math.floor(c),m=ease(Math.min(1,f/.4)),a0=k?1:5,a1=k?5:1,a=a0+(a1-a0)*m,b=a-3,y=oy-28;
+    dot(X(a),oy,5,C.ink);dot(X(b),oy,5,C.b);ln(X(a),y,X(b)+6,y,C.a,2);arrowHead(X(b),y,-1,0,C.a);tx('−3',(X(a)+X(b))/2,y-14,C.a,'center','15px '+sans)});
   A('zshift',()=>{const Sq=[0,2,-1,1],c=reduce?0:time/2,k=Math.floor(c)%4,f=c-Math.floor(c),m=ease(Math.min(1,f/.55)),oo=Sq[k]+(Sq[(k+1)%4]-Sq[k])*m,hold=f>.6||reduce;ln(0,oy,W,oy,C.ink,1.25);
     for(let x=-3;x<=6;x++){dot(X(x),oy,3,C.ink);const v=Math.round(x-oo);g.save();g.globalAlpha*=hold?1:.25;tx(minus(v),X(x),oy+20,v===0?C.b:C.mute,'center','13px '+sans);g.restore()}
     ring(X(oo),oy,9,C.b,1.5);tx('0',X(oo),oy-22,C.b,'center','15px '+sans)});
