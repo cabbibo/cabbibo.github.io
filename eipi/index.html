@@ -165,6 +165,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="sym" data-sym="i"><p><b class="sy m">i</b> <i>i</i>. The square root of −1.</p></li>
 <li class="beat" data-s="sym" data-sym="π"><p><b class="sy">π</b> Pi. Once around a circle.</p></li>
 <li class="beat" data-s="sym" data-sym="e"><p><b class="sy m">e</b> <i>e</i>. Growth feeding on itself.</p></li>
+<li class="beat" data-s="peq" data-all="1"><p>Five symbols, four thousand years. Here’s the whole journey.</p></li>
 </ol></div></section>
 <div class="wrap"><section class="map"><p>Each came from a different problem, in a different century. The same arithmetic now runs audio filters, shaders, phone radios and quantum physics.</p>
 <div class="road" id="road"><div class="rp"><a class="rs" href="#part-one">1</a><ol><li><a href="#ch-one">What’s a number?</a></li><li><a href="#ch-names">Names for numbers</a></li><li><a href="#ch-unit">The unit step</a></li></ol></div><div class="rp"><a class="rs" href="#part-zero">0</a><ol><li><a href="#ch-zero">Zero</a></li></ol></div><div class="rp"><a class="rs" href="#interlude">→</a><ol><li><a href="#ch-moves">Places to moves</a></li></ol></div><div class="rp"><a class="rs m" href="#part-i">i</a><ol><li><a href="#ch-negatives">Negatives</a></li><li><a href="#ch-between">Between</a></li><li><a href="#ch-gaps">Gaps within gaps</a></li><li><a href="#ch-quarter">A quarter turn</a></li><li><a href="#ch-ladder">The ladder</a></li></ol></div><div class="rp"><a class="rs" href="#part-pi">π</a><ol><li><a href="#ch-beyond">Gaps between the gaps</a></li></ol></div><div class="rp"><a class="rs m" href="#part-e">e</a><ol><li><a href="#ch-forever">Forever</a></li><li><a href="#ch-growth">Growth turns</a></li><li><a href="#ch-sequency">Sequency and simultaneity</a></li></ol></div></div>
@@ -1190,7 +1191,13 @@ const winOf=c=>{const ys=WIN[c];if(!ys)return FULL;const a=Math.min(...ys),z=Mat
 const ovs={w0:FULL[0],w1:FULL[1],y:FULL[0],tw0:FULL[0],tw1:FULL[1],ty:FULL[0],q:0};
 const OL=110,ORm=18,xIn=(y,w0,w1)=>OL+(y-w0)/(w1-w0)*(OW-ORm-OL);
 const fmtY=y=>y<0?Math.round(-y)+' BC':''+Math.round(y);
-function setOv(b){ovs.part=b._pro?'':b._part;const w=winOf(b._ch);ovs.tw0=w[0];ovs.tw1=w[1];ovs.ty=b._y<=-5000?w[0]:b._y;ovs.lab=b._pro?'':b._y<=-5000?'counting':(nodes.find(n=>n.y===b._y)||{}).d||'';if(!ovs.q)ovs.q=requestAnimationFrame(ovTick)}
+const SYMWIN={'1':[-2060,500],'0':[380,880],'i':[1380,1760],'π':[1520,1880],'e':[1560,1900]},SYMDATE={'1':-2000,'0':628,'i':1572,'π':1706,'e':1731};
+function setOv(b){ovs.part=b._pro?'':b._part;clearTimeout(ovs.pb);let w=winOf(b._ch),ty=b._y<=-5000?w[0]:b._y,lab=b._pro?'':b._y<=-5000?'counting':(nodes.find(n=>n.y===b._y)||{}).d||'';
+  const sy=b.dataset.sym;ovs.focus='';
+  if(sy){w=SYMWIN[sy];ty=SYMDATE[sy];lab=sy==='1'?'counting':fmtY(ty);ovs.focus=sy}else if(b.dataset.all){w=FULL;ty=ovs.y;lab=''}
+  const go=()=>{ovs.tw0=w[0];ovs.tw1=w[1];ovs.ty=ty;ovs.lab=lab;if(!ovs.q)ovs.q=requestAnimationFrame(ovTick)};
+  const jump=sy&&ovs.lastSym&&ovs.lastSym!==sy&&!reduce;ovs.lastSym=sy||ovs.lastSym;
+  if(jump){ovs.tw0=FULL[0];ovs.tw1=FULL[1];if(!ovs.q)ovs.q=requestAnimationFrame(ovTick);ovs.pb=setTimeout(go,420)}else go()}
 const dockEl=$('dock');let dockRaf=0;
 const backOut=k=>{const c1=1.4,c3=c1+1;return 1+c3*Math.pow(k-1,3)+c1*Math.pow(k-1,2)};
 function lineRects(){const c=cv.getBoundingClientRect(),b=ov.getBoundingClientRect();return[{x:c.left,w:c.width,y:c.top+(lastOy||c.height/2),t:1.5},{x:b.left+OL,w:OW-ORm-OL,y:b.top+22,t:1}]}
@@ -1203,7 +1210,7 @@ function fly(up){cancelAnimationFrame(dockRaf);const[a,b]=lineRects(),from=up?a:
     if(up){dock='bar';document.body.classList.add('bar-on');ovs.lockT=reduce?0:performance.now();drawOv();dockEl.style.display='none';ovLoop()}
     else{dock='canvas';requestAnimationFrame(()=>{dockEl.style.display='none'})}};
   dockRaf=requestAnimationFrame(step)}
-function ovLoop(){if(ovs.lq)return;const tick=()=>{ovs.lq=0;drawOv();const now=performance.now();let busy=ovs.lockT&&now-ovs.lockT<950;for(const t of LMon.values())if(now<t+700)busy=true;if(busy)ovs.lq=requestAnimationFrame(tick)};ovs.lq=requestAnimationFrame(tick)}
+function ovLoop(){if(ovs.lq)return;const tick=()=>{ovs.lq=0;drawOv();const now=performance.now();let busy=ovs.lockT&&now-ovs.lockT<950;for(const t of LMon.values())if(now<t+2800)busy=true;if(busy)ovs.lq=requestAnimationFrame(tick)};ovs.lq=requestAnimationFrame(tick)}
 function ovTick(){ovs.q=0;const k=reduce?1:.12;ovs.w0+=(ovs.tw0-ovs.w0)*k;ovs.w1+=(ovs.tw1-ovs.w1)*k;ovs.y+=(ovs.ty-ovs.y)*k;drawOv();
   if(Math.abs(ovs.tw0-ovs.w0)+Math.abs(ovs.tw1-ovs.w1)+Math.abs(ovs.ty-ovs.y)>.05)ovs.q=requestAnimationFrame(ovTick)}
 function sizeOv(){const r=ov.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);OW=r.width;OH=r.height;ov.width=Math.round(OW*d);ov.height=Math.round(OH*d);og.setTransform(d,0,0,d,0,0);drawOv()}
@@ -1224,7 +1231,9 @@ function drawOv(){if(!OW)return;const{w0,w1}=ovs,y=22,ym=50,now=performance.now(
     const xm=xIn(yr,FULL[0],FULL[1]);og.fillStyle=col;og.beginPath();og.moveTo(xm,ym-3);og.lineTo(xm+2.5,ym);og.lineTo(xm,ym+3);og.lineTo(xm-2.5,ym);og.closePath();og.fill();
     if(yr>=w0-1&&yr<=w1+1){const x=xIn(clamp(yr,w0,w1),w0,w1);if(k<1){og.save();og.globalAlpha=1-k;og.strokeStyle=col;og.lineWidth=1;og.beginPath();og.arc(x,y,4+14*k,0,TAU);og.stroke();og.restore()}
       og.fillStyle=col;og.beginPath();og.moveTo(x,y-5+dy);og.lineTo(x+4,y+dy);og.lineTo(x,y+5+dy);og.lineTo(x-4,y+dy);og.closePath();og.fill();
-      og.font=(sy==='i'||sy==='e'?'italic ':'')+(hi?'16px':'14px')+' Newsreader,Georgia,serif';og.textAlign='center';og.textBaseline='middle';og.fillText(sy,x,y+15+dy*.5)}}}
+      og.font=(sy==='i'||sy==='e'?'italic ':'')+(hi?'16px':'14px')+' Newsreader,Georgia,serif';og.textAlign='center';og.textBaseline='middle';og.fillText(sy,x,y+15+dy*.5);
+      if(ovs.focus===sy){const a=clamp((now-t)/250,0,1)*clamp(1-(now-t-2200)/500,0,1);if(a>0){const yl=sy==='1'?'counting':fmtY(yr);og.font='italic 18px Newsreader,Georgia,serif';const tw=og.measureText(yl).width;
+        const lx=clamp(x+10,OL,OW-ORm-tw);og.save();og.globalAlpha=a;og.fillStyle=C.bg;og.fillRect(lx-3,0,tw+6,17);og.fillStyle=C.b;og.textAlign='left';og.fillText(yl,lx,9);og.restore()}}}}}
 const LMK=[['1',FULL[0]],['0',628],['i',1572],['π',1706],['e',1731]];
 const roov=new ResizeObserver(sizeOv);roov.observe(ov);
 const jumpTo=(el,frac)=>{const top=el.getBoundingClientRect().top+scrollY-frac;scrollTo({top,behavior:reduce?'auto':'smooth'})};
