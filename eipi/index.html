@@ -27,6 +27,33 @@ sup{line-height:0}
 .bar canvas{visibility:hidden}
 body.bar-on .bar canvas{visibility:visible}
 #dock{position:fixed;left:0;top:0;height:0;border-top:1.5px solid var(--ink);z-index:6;pointer-events:none;display:none;transform-origin:left center}
+.bar{isolation:isolate}
+#loc{position:absolute;left:0;top:0;height:56px;width:104px;min-height:0;min-width:0;padding:6px 8px 6px 16px;margin:0;background:var(--bg);border:0;border-radius:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3px;text-align:left;opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer;z-index:2}
+body.bar-on #loc{opacity:1;pointer-events:auto}
+#loc .ls{font:300 22px/1 Newsreader,Georgia,serif;color:var(--ink);transition:opacity .15s}
+#loc .ls.m{font-style:italic}
+#loc .lc{font:12px/1.2 ui-sans-serif,system-ui,sans-serif;color:var(--mute);max-width:86px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .15s}
+#loc.fade .ls,#loc.fade .lc{opacity:0}
+#loc:focus-visible{outline:2px solid var(--a);outline-offset:-2px}
+#rail{position:fixed;left:0;top:56px;bottom:0;width:20px;z-index:7;touch-action:none;opacity:0;pointer-events:none;transition:opacity .3s}
+body.bar-on #rail{opacity:1;pointer-events:auto}
+#rail::before{content:"";position:absolute;left:3px;top:0;bottom:0;width:1px;background:var(--line);transition:width .2s}
+#rail .fill{position:absolute;left:3px;top:0;width:1px;background:var(--ink);transition:width .2s}
+#rail.act::before,#rail.act .fill{width:3px}
+#rail .tk{position:absolute;left:0;width:8px;height:1px;background:var(--ink)}
+#rail .tk span{position:absolute;left:11px;top:-8px;font:italic 13px Newsreader,Georgia,serif;color:var(--ink);background:var(--bg);padding:0 2px;opacity:0;transition:opacity .2s}
+#rail.act .tk span{opacity:1}
+#nav{position:fixed;inset:0;z-index:20}
+#nav[hidden]{display:none}
+#nav .nb{position:absolute;inset:0;background:var(--ink);opacity:0;transition:opacity .25s}
+#nav.open .nb{opacity:.18}
+#nav .np{position:absolute;left:0;top:0;bottom:0;width:min(360px,88vw);background:var(--bg);border-right:1px solid var(--line);overflow-y:auto;padding:12px 20px 40px;transform:translateX(-102%);transition:transform .28s cubic-bezier(.3,.7,.3,1)}
+#nav.open .np{transform:none}
+#nav .nh{display:flex;justify-content:space-between;align-items:center;font:13px ui-sans-serif,system-ui,sans-serif;color:var(--mute);margin-bottom:6px}
+#nav .nx{font-size:22px;border:0;min-width:44px;padding:0}
+#nav .nl .rp ol a.cur{color:var(--b)}
+#nav .nl .rp ol a.cur::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--b);margin-right:8px;vertical-align:middle}
+@media(prefers-reduced-motion:reduce){#nav .np,#nav .nb,#loc,#loc .ls,#loc .lc,#rail{transition:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .map{padding:12vh 0 8vh}
 .sy{display:block;font-weight:300;font-size:64px;line-height:1;margin-bottom:6px}
@@ -112,6 +139,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 .beat.mini{margin-top:6svh}
 .beat.mini::before{display:none}
 .mh{font-size:clamp(40px,11vw,76px)!important;font-weight:300;line-height:1;letter-spacing:-.02em}
+.orig{font-size:15px;color:var(--mute);margin-top:6px!important}
 .beat.recap{padding-left:0;margin:8svh 0 32svh}
 .beat.recap::before{display:none}
 .rc{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:30px 4px 30px 86px}
@@ -154,7 +182,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 </head>
 <body>
 <div id="dock"></div>
-<header class="bar"><canvas id="ov" aria-label="Timeline overview. Tap to jump."></canvas></header>
+<header class="bar"><canvas id="ov" aria-label="Timeline overview. Tap to jump."></canvas><button id="loc" type="button" aria-haspopup="dialog" aria-controls="nav" aria-label="Sections"><span class="ls"></span><span class="lc"></span></button></header>
+<div id="rail" aria-hidden="true"><div class="fill"></div></div>
+<div id="nav" role="dialog" aria-modal="true" aria-label="Sections" hidden><div class="nb"></div><div class="np"><div class="nh"><span>Sections</span><button type="button" class="nx" aria-label="Close">×</button></div><div class="nl"></div></div></div>
 
 <h1 class="vh">e to the i pi plus one equals zero</h1>
 <section class="ch" data-i="0" data-pro="1" id="prologue"><div class="tl"><div class="stage"><canvas></canvas></div>
@@ -189,8 +219,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="rod"><p>Even a one-metre rod is never exactly one metre, measured closely enough.</p></li>
 <li class="beat" data-s="rod"><p>Equal is an idea we lay over things. It means the same in the way we’ve chosen to care about. Everything else, we ignore.</p></li>
 <li class="beat" data-s="balance"><p>An equation is a balance: both sides the same amount, however different they look.</p></li>
-<li class="beat" data-s="balance" data-y="1557" data-d="1557"><span class="yr">1557</span><p>Robert Recorde first wrote it as two parallel lines, because, as he put it, “noe 2 thynges can be moare equalle”.</p>
+<li class="beat" data-s="balance" data-y="1557" data-d="1557"><span class="yr">1557</span><p>Robert Recorde, writing an algebra textbook, got tired of writing out “is equal to” over and over. He wanted a short mark “to avoide the tediouse repetition”.</p>
 <details class="who"><summary><b>Robert Recorde</b> c. 1512–1558</summary><div><p>A Welsh doctor from Tenby who wrote some of the first maths textbooks in English. He lost a lawsuit brought by the Earl of Pembroke, couldn’t or wouldn’t pay the £1000 in damages, and died in the King’s Bench prison the year after his = appeared.</p></div></details></li>
+<li class="beat" data-s="parallel"><p>He chose two parallel lines, the same length, side by side, the same distance apart all the way along. No two things, he said, can be more equal than that.</p><p class="orig"><i>“noe 2 thynges can be moare equalle”</i></p></li>
 <li class="beat" data-s="balance"><p><i>e<sup>iπ</sup></i> + 1 = 0 is a claim like that: two very different-looking things are exactly the same.</p></li>
 <li class="beat recap" data-s="balance"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Say two different things are the same, in the way that matters.</li><li>Read an equation as a balance.</li></ul><div class="kit"><span class="new"><b>=</b> same</span></div></div></li>
 </ol></div></section>
@@ -672,6 +703,7 @@ const STAGES={
   moldy:{cam:[3,.6,3.2,1.3],on:['ground','moldy']},
   moldy2:{cam:[3,.6,3.2,1.3],on:['ground','moldy'],join:1},
   rel:{cam:[1.5,.4,4.6,1.3],on:['axis','neg','rel']},
+  parallel:{cam:[0,0,1,1],on:['parallel']},
   balance:{cam:[0,0,1,1],on:['balance']},
   zshift:{cam:[1,.35,4,1.2],on:['zshift']},
   roman1:{cam:[0,0,1,1],on:['roman'],rv:1},
@@ -1022,6 +1054,9 @@ function draw(time,dt){
     else{const ly=Y(.42)-.4*s-18;floats(P.map(([x],i)=>[X(x),ly,'1',1.2+i*.15]),[X(2.95),ly,'5',2.3,C.b],t)}});
   A('rel',()=>{const c=reduce?0:tsec/2.6,k=Math.floor(c)%2,f=c-Math.floor(c),m=ease(Math.min(1,f/.4)),a0=k?1:5,a1=k?5:1,a=a0+(a1-a0)*m,b=a-3,y=oy-28;
     dot(X(a),oy,5,C.ink);dot(X(b),oy,5,C.b);ln(X(a),y,X(b)+6,y,C.a,2);arrowHead(X(b),y,-1,0,C.a);tx('−3',(X(a)+X(b))/2,y-14,C.a,'center','15px '+sans)});
+  A('parallel',()=>{const t=reduce?9:(tsec%6),sh=ease((t-3.4)/1),cx=W/2,L=(W*.8)*(1-sh)+60*sh,gap=36*(1-sh)+16*sh,y1=H*.45-gap/2,y2=H*.45+gap/2;
+    ln(cx-L/2,y1,cx+L/2,y1,C.ink,3);ln(cx-L/2,y2,cx+L/2,y2,C.ink,3);
+    if(sh<.5){const m=ease((t-.4)/2.6),mx=cx-L/2+20+(L-40)*m;g.save();g.globalAlpha*=1-sh*2;ln(mx,y1+5,mx,y2-5,C.b,1.5);tx('same gap',mx,y2+20,C.b,'center','12px '+sans);g.restore()}});
   A('balance',()=>{const t=reduce?9:tsec,tilt=reduce?0:.22*Math.exp(-1.6*t)*Math.cos(t*4.5),cx=W/2,cy=H*.42,L=Math.min(W*.38,170);
     ln(cx,cy,cx,H*.86,C.ink,1.5);ln(cx-26,H*.86,cx+26,H*.86,C.ink,1.5);g.save();g.translate(cx,cy);g.rotate(tilt);ln(-L,0,L,0,C.ink,2);
     for(const sd of[-1,1]){const px=sd*L;ln(px,0,px-28,40,C.mute,1);ln(px,0,px+28,40,C.mute,1);ln(px-34,40,px+34,40,C.ink,2);g.save();g.translate(px,40);g.rotate(-tilt);
@@ -1291,7 +1326,7 @@ function onScroll(){sq=0;const vh=innerHeight,wide=innerWidth>=900,line=wide?vh*
   for(const b of beats){if(b.getBoundingClientRect().top<line)cur=b;else break}
   let cc=0;SECS.forEach((x,i)=>{if(x.querySelector('.stage').getBoundingClientRect().top<vh*.92)cc=i});
   const eff=cur._ch===cc?cur:(cc>cur._ch?firstOf[cc]:lastOf[cc]);
-  if(cur!==active){active&&active.classList.remove('on');cur.classList.add('on');active=cur}
+  if(cur!==active){active&&active.classList.remove('on');cur.classList.add('on');active=cur;if(typeof setLoc==='function'&&!cur._pro)setLoc(cur)}
   if(CVS[cc]!==cv){useCanvas(CVS[cc]);stage='';}
   if(eff.dataset.sym&&eff.dataset.sym!==symNow){symNow=eff.dataset.sym;stageT0=performance.now()}
   if(eff.dataset.s!==stage){stage=eff.dataset.s;stageT0=performance.now()}
@@ -1347,13 +1382,14 @@ function ovTick(){ovs.q=0;const k=reduce?1:.12,pull=performance.now()<(ovs.pullU
 function sizeOv(){const r=ov.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);OW=r.width;OH=r.height;ov.width=Math.round(OW*d);ov.height=Math.round(OH*d);og.setTransform(d,0,0,d,0,0);drawOv()}
 function drawOv(){if(!OW)return;const{w0,w1}=ovs,y=22,ym=50,now=performance.now();og.clearRect(0,0,OW,OH);
   const lk=ovs.lockT?clamp((now-ovs.lockT)/900,0,1):1,lab=clamp((lk-.55)/.35,0,1),px=OW-ORm-OL,span=w1-w0;
-  og.save();og.globalAlpha=lab;og.fillStyle=C.ink;og.font=serif(17,1);og.textAlign='left';og.textBaseline='middle';og.fillText(ovs.lab||'',16,OH/2-2);og.restore();
+
   og.strokeStyle=C.ink;og.lineWidth=1;og.beginPath();og.moveTo(OL,y);og.lineTo(OW-ORm,y);og.stroke();
   if(lk<.7){const xr=OL+px*Math.min(1,lk/.6);og.strokeStyle=C.ink;og.lineWidth=3;og.beginPath();og.moveTo(Math.max(OL,xr-28),y);og.lineTo(xr,y);og.stroke()}
   const steps=[1,2,5,10,20,25,50,100,200,250,500,1000];let st2=steps.find(v=>v/span*px>=62)||1000;
   og.font='12px '+sans;og.textAlign='center';
   for(let v=Math.ceil(w0/st2)*st2;v<=w1;v+=st2){const x=xIn(v,w0,w1),tk=clamp((lk-.15-(x-OL)/px*.45)/.15,0,1);if(tk<=0)continue;og.fillStyle=C.mute;og.fillRect(x-.5,y-3-(1-tk)*6,1,6);og.save();og.globalAlpha=lab;og.fillText(fmtY(v),x,9);og.restore()}
   og.fillStyle=C.ink;for(const n of nodes){if(n.y<w0||n.y>w1)continue;const x=xIn(n.y,w0,w1),tk=clamp((lk-.2-(x-OL)/px*.45)/.15,0,1);if(tk>0){og.save();og.globalAlpha=tk;og.fillRect(x-.75,y-6,1.5,12);og.restore()}}
+  if(ovs.lab&&!ovs.focus){og.save();og.globalAlpha=lab;og.font='italic 14px Newsreader,Georgia,serif';const tw=og.measureText(ovs.lab).width,lx=clamp(xIn(clamp(ovs.y,w0,w1),w0,w1)+8,OL,OW-ORm-tw);og.fillStyle=C.bg;og.fillRect(lx-3,0,tw+6,17);og.fillStyle=C.ink;og.textAlign='left';og.textBaseline='middle';og.fillText(ovs.lab,lx,9);og.restore()}
   og.save();og.globalAlpha=lab;og.fillStyle=C.b;og.beginPath();og.arc(xIn(clamp(ovs.y,w0,w1),w0,w1),y,5,0,TAU);og.fill();
   og.strokeStyle=C.line;og.lineWidth=1;og.beginPath();og.moveTo(OL,ym);og.lineTo(OW-ORm,ym);og.stroke();
   const b0=xIn(w0,FULL[0],FULL[1]),b1=xIn(w1,FULL[0],FULL[1]);og.strokeStyle=C.ink;og.lineWidth=2.5;og.beginPath();og.moveTo(b0,ym);og.lineTo(Math.max(b1,b0+3),ym);og.stroke();
@@ -1372,6 +1408,30 @@ ov.addEventListener('click',e=>{const r=ov.getBoundingClientRect(),x=e.clientX-r
   if(best)jumpTo(best.el,innerHeight*(innerWidth>=900?.45:.6))});
 const chapOff=()=>56;
 document.querySelectorAll('.road a,.end .eq a').forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href'));if(!el)return;e.preventDefault();jumpTo(el,chapOff())}));
+
+/* ---------- location label, progress rail, navigation ---------- */
+const locEl=$('loc'),locS=locEl.querySelector('.ls'),locC=locEl.querySelector('.lc'),railEl=$('rail'),railFill=railEl.querySelector('.fill'),navEl=$('nav'),navList=navEl.querySelector('.nl');
+const PSYM={'part-eq':'=','part-one':'1','part-plus':'+','part-zero':'0','part-pow':'xⁿ','part-i':'i','part-pi':'π','part-e':'e'};
+beats.forEach(b=>{const sc=b.closest('section.ch'),h=sc.querySelector('.div h2'),rn=sc.querySelector('.div .rn');b._cid=sc.id;b._ct=h?(rn?rn.textContent+' ':'')+h.textContent:'';let p=sc.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('part')))p=p.previousElementSibling;b._pid=p?p.id:''});
+let locKey='';
+function setLoc(b){const key=b._pid+'|'+b._cid;if(key===locKey)return;locKey=key;const go=()=>{const sy=PSYM[b._pid]||'';locS.textContent=sy;locS.className='ls'+(sy==='i'||sy==='e'||sy==='xⁿ'?' m':'');locC.textContent=b._ct;locEl.setAttribute('aria-label','Sections. Now: '+sy+' '+b._ct);locEl.classList.remove('fade')};
+  if(reduce)go();else{locEl.classList.add('fade');setTimeout(go,150)}}
+const roadSrc=$('road');navList.innerHTML=roadSrc?roadSrc.outerHTML.replace('id="road"',''):'';
+let railTicks=[],railH=0;
+function layoutRail(){railEl.querySelectorAll('.tk').forEach(t=>t.remove());const dh=document.documentElement.scrollHeight-innerHeight;railH=dh;const h=railEl.clientHeight;
+  document.querySelectorAll('header.part').forEach(p=>{const y=p.getBoundingClientRect().top+scrollY,f=clamp(y/dh,0,1),t=document.createElement('div');t.className='tk';t.style.top=(f*h)+'px';const sp=document.createElement('span');sp.textContent=PSYM[p.id]||'';if(['i','e','xⁿ'].includes(sp.textContent))sp.style.fontStyle='italic';t.appendChild(sp);railEl.appendChild(t)})}
+function updRail(){const dh=document.documentElement.scrollHeight-innerHeight;if(Math.abs(dh-railH)>40)layoutRail();railFill.style.height=(clamp(scrollY/Math.max(1,dh),0,1)*railEl.clientHeight)+'px'}
+let railDrag=false;const railTo=e=>{const r=railEl.getBoundingClientRect(),f=clamp((e.clientY-r.top)/r.height,0,1);scrollTo({top:f*(document.documentElement.scrollHeight-innerHeight),behavior:'auto'})};
+railEl.addEventListener('pointerdown',e=>{railDrag=true;railEl.classList.add('act');railEl.setPointerCapture(e.pointerId);railTo(e)});
+railEl.addEventListener('pointermove',e=>{if(railDrag)railTo(e)});
+const railUp=()=>{railDrag=false;setTimeout(()=>railEl.classList.remove('act'),600)};railEl.addEventListener('pointerup',railUp);railEl.addEventListener('pointercancel',railUp);
+railEl.addEventListener('pointerenter',()=>railEl.classList.add('act'));railEl.addEventListener('pointerleave',()=>{if(!railDrag)railEl.classList.remove('act')});
+function openNav(){navEl.hidden=false;navList.querySelectorAll('a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(active&&active._cid)));requestAnimationFrame(()=>{navEl.classList.add('open');(navList.querySelector('a.cur')||navList.querySelector('a')).focus({preventScroll:true});const c=navList.querySelector('a.cur');if(c)c.scrollIntoView({block:'center'})})}
+function closeNav(back){navEl.classList.remove('open');setTimeout(()=>{navEl.hidden=true},reduce?0:280);if(back!==false)locEl.focus({preventScroll:true})}
+locEl.addEventListener('click',openNav);navEl.querySelector('.nb').addEventListener('click',()=>closeNav());navEl.querySelector('.nx').addEventListener('click',()=>closeNav());
+navEl.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeNav()}if(e.key==='Tab'){const f=[...navEl.querySelectorAll('a,button')];const i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}});
+navList.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();const el=document.querySelector(a.getAttribute('href'));closeNav(false);if(el)jumpTo(el,chapOff())});
+addEventListener('scroll',()=>{updRail()},{passive:true});addEventListener('resize',()=>{layoutRail();updRail()});if(document.fonts)document.fonts.ready.then(()=>{layoutRail();updRail()});setTimeout(()=>{layoutRail();updRail()},1500);
 
 /* ---------- close: symbols light up, then e^iπ and +1 merge into 0 ---------- */
 const endEl=$('end'),mg=$('merge');let mT=[];
