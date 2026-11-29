@@ -248,14 +248,16 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <section class="ch" data-i="3" id="ch-unit"><header class="div"><p class="rn">III.</p><h2>One of what?</h2><p class="pv">How big is a step? And a step of what?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
+<li class="beat" data-s="ofwhat"><p>We’ve been talking about apples. But what else can we have one of?</p></li>
+<li class="beat" data-s="ofwhat"><p>1 apple. 1 banana. 1 horse. 1 day, 1 song, 1 idea. The 1 is the same each time.</p></li>
 <li class="beat" data-s="row"><p>Line the apples up and count along the row: 1, 2, 3. Each apple is one step further.</p><details class="who word"><summary><b>calculate</b></summary><div><p>From Latin <i>calculus</i>, a pebble. Pebbles were the counters on an abacus.</p></div></details></li>
 <li class="beat" data-s="rowstretch"><p class="wt">Wait.</p><p>How big is a step? Spread the apples out or squeeze them together, and the count is still 1, 2, 3.</p></li>
-<li class="beat" data-s="unitstep"><p>Counting doesn’t care. Measuring does. To measure, you choose how long one step is. That choice is the unit.</p></li>
+<li class="beat" data-s="kmmi"><p>Counting doesn’t care. Measuring does. 1 kilometre and 1 mile are both “1”, and not the same distance: a mile is about 1.61 km. The unit decides how big a step is.</p></li>
 <li class="beat" data-s="unitstep"><p>Change the size of the step and everything moves with it. Without a 1, there’s no “how far”.</p></li>
-<li class="beat" data-s="ofwhat"><p>1 apple. 1 banana. 1 horse. The 1 is the same each time.</p></li>
-<li class="beat" data-s="kmmi"><p>1 kilometre and 1 mile are both “1”, and not the same distance: a mile is about 1.61 km. The number doesn’t say how big a step is. The unit does.</p></li>
 <li class="beat" data-s="noaxis"><p>That’s why unlabelled graph axes drive people mad. 3 of what?</p></li>
-<li class="beat" data-s="noaxis"><p>Maths gets its power by dropping the “of what”. Numbers aren’t things. They’re what all those things share.</p></li>
+<li class="beat" data-s="drop"><p>Maths gets its power by dropping the “of what”. Three and two make five, of anything: apples, horses, kilometres.</p></li>
+<li class="beat" data-s="tags"><p>Put the “of what” back and maths turns into the sciences: metres and seconds for physics, moles for chemistry, dollars for economics.</p></li>
+<li class="beat" data-s="forms"><p>An old idea, from Plato: perfect things exist only as ideas. The circle nobody can draw, the 1 no apple quite is. Maths works in that world of forms, and we carry what it finds back into this one.</p></li>
 <li class="beat" data-s="unitstep"><p>So that’s where 1 comes from: where counting starts, and the size of one step. Already, 1 is less a thing than an instruction: take one step.</p></li>
 <li class="beat recap" data-s="unitstep"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Count.</li><li>Count different things as one of a kind.</li><li>Say how far, once there’s a step.</li></ul><div class="kit"><span class="new"><b>+1</b> count</span></div></div></li>
 </ol></div></section>
@@ -728,6 +730,9 @@ const STAGES={
   zshift:{cam:[1,.35,4,1.2],on:['zshift']},
   roman1:{cam:[0,0,1,1],on:['roman'],rv:1},
   roman2:{cam:[0,0,1,1],on:['roman'],rv:2},
+  drop:{cam:[0,0,1,1],on:['drop']},
+  tags:{cam:[0,0,1,1],on:['tags']},
+  forms:{cam:[0,0,1,1],on:['forms']},
   ofwhat:{cam:[0,0,1,1],on:['ofwhat']},
   kmmi:{cam:[1,.35,1.3,.75],on:['kmmi']},
   noaxis:{cam:[0,0,1,1],on:['noaxis']},
@@ -1114,6 +1119,13 @@ function draw(time,dt){
     const a=ease((t-R1.length/9-.2)/.4);if(a>0){g.save();g.globalAlpha*=a;tx('with zero',W/2,H*.58,C.mute,'center','13px '+sans);
       const ds=A1.split(''),cw=30,x0=W/2-(ds.length-1)*cw/2;ds.forEach((d,i)=>tx(d,x0+i*cw,H*.72,d==='0'?C.b:C.ink,'center',serif(40)));
       if(rv===1)tx('13 symbols, 4 digits',W/2,H*.9,C.mute,'center','13px '+sans);else{tx('no hundreds',x0+cw,H*.86,C.b,'center','12px '+sans);tx('no tens',x0+2*cw,H*.93,C.b,'center','12px '+sans)}g.restore()}});
+  A('drop',()=>{const t=reduce?9:tsec,cx=W/2,cy=H*.48,L=['apples','horses','km'],k=Math.floor(t/1.3)%3,f=(t/1.3)%1,a=Math.min(1,Math.sin(PI*f)*2.2);
+    tx('3 + 2 → 5',cx,cy,C.ink,'center',serif(Math.min(44,W/8)));g.save();g.globalAlpha*=a*.8;tx(L[k],cx,cy+44,C.mute,'center',serif(18,1));g.restore()});
+  A('tags',()=>{const t=reduce?0:tsec,T=[['3 m','physics'],['3 s','physics'],['3 mol','chemistry'],['$3','economics']],k=Math.floor(t/1.4)%4,f=(t/1.4)%1,a=Math.min(1,Math.sin(PI*f)*2.4),cx=W/2,cy=H*.46;
+    g.save();g.globalAlpha*=a;tx(T[k][0],cx,cy,C.ink,'center',serif(Math.min(56,W/6)));tx(T[k][1],cx,cy+48,C.b,'center','14px '+sans);g.restore();g.save();g.globalAlpha*=1-a;tx('3',cx,cy,C.ink,'center',serif(Math.min(56,W/6)));g.restore()});
+  A('forms',()=>{const cx=W/2,cy=H*.5,r=Math.min(W,H)*.28;g.setLineDash([4,5]);ring(cx,cy,r,C.a,1.25);g.setLineDash([]);
+    g.strokeStyle=C.ink;g.lineWidth=1.75;g.beginPath();for(let k=0;k<=80;k++){const a=k/80*TAU,rr=r*(1+.035*Math.sin(a*3+1)+.025*Math.sin(a*7)+(k>76?.03:0));const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;k?g.lineTo(x,y):g.moveTo(x,y)}g.stroke();
+    tx('the idea',cx,cy-r-16,C.a,'center',serif(15,1));tx('any drawing',cx,cy+r+20,C.ink,'center',serif(15,1))});
   A('ofwhat',()=>{const t=reduce?0:time,ph=(t/1.6)%3,k=Math.floor(ph),f=ph-k,cx=W/2,cy=H*.66,r=Math.min(W,H)*.11;tx('1',cx,H*.26,C.ink,'center','300 '+Math.round(H*.24)+'px Newsreader,Georgia,serif');
     const a=Math.min(1,Math.sin(PI*clamp(f,0,1))*2.2);g.save();g.globalAlpha*=a;
     if(k===0)apple(cx,cy,r,C.apple,1);
