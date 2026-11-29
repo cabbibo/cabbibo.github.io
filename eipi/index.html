@@ -1189,7 +1189,7 @@ function onScroll(){sq=0;const vh=innerHeight,wide=innerWidth>=900,line=wide?vh*
   const bi=beats.indexOf(cur);if(bi>maxB){maxB=bi;const now=performance.now();beats.slice(0,bi+1).forEach(b=>{const sy=b.dataset.sym;if(sy&&!LMon.has(sy))LMon.set(sy,now+(reduce||b!==cur?0:1900))});ovLoop()}
   const want=bi>=barIdx;if(want&&(dock==='canvas'||dock==='down'))fly(true);else if(!want&&(dock==='bar'||dock==='up'))fly(false);
   if(cur.dataset.s==='pzoom'){const r=cur.getBoundingClientRect();st.zpT=clamp((line-r.top)/(vh*.9),0,1.4)}
-  if(eff._y!==curYear||ovs.lastB!==eff){curYear=eff._y;ovs.lastB=eff;setOv(eff)}
+  if(eff._pro||!DT.length){if(eff._y!==curYear||ovs.lastB!==eff){curYear=eff._y;ovs.lastB=eff;setOv(eff)}}else{ovs.lastB=eff;follow(eff,line)}
   OLS.forEach((ol,i)=>{const r=ol.getBoundingClientRect();PROGS[i].style.height=Math.max(0,Math.min(r.height,line-r.top))+'px'})}
 addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(onScroll)},{passive:true});
 addEventListener('resize',()=>{onScroll();sizeOv()});
@@ -1203,6 +1203,16 @@ const winOf=c=>{const ys=WIN[c];if(!ys)return FULL;const a=Math.min(...ys),z=Mat
 const ovs={w0:FULL[0],w1:FULL[1],y:FULL[0],tw0:FULL[0],tw1:FULL[1],ty:FULL[0],q:0};
 const OL=110,ORm=18,xIn=(y,w0,w1)=>OL+(y-w0)/(w1-w0)*(OW-ORm-OL);
 const fmtY=y=>y<0?Math.round(-y)+' BC':''+Math.round(y);
+const DT=beats.map((b,i)=>({b,i,y:b.dataset.y?+b.dataset.y:NaN,d:b.dataset.d})).filter(o=>o.y>-5000&&!o.b._pro);
+const widthOf=k=>{const y=DT[k].y,ds=[];if(k>0)ds.push(Math.abs(y-DT[k-1].y));if(k<DT.length-1)ds.push(Math.abs(DT[k+1].y-y));const near=ds.filter(d=>d<=1500);const sp=near.length?Math.max(...near):300;return clamp(sp*1.6,90,2600)};
+function follow(b,line){ovs.part=b._part;ovs.focus='';const bi=beats.indexOf(b);let pk=-1,nk=-1;for(let k=0;k<DT.length;k++){if(DT[k].i<=bi)pk=k;else{nk=k;break}}
+  if(pk<0&&nk<0){setOv(b);return}
+  let c,w;const P=pk>=0?DT[pk]:null,N=nk>=0?DT[nk]:null;
+  if(P&&N&&Math.abs(N.y-P.y)<=600&&!reduce){const pt=P.b.getBoundingClientRect().top,nt=N.b.getBoundingClientRect().top,f=clamp((line-pt)/Math.max(1,nt-pt),0,1);c=P.y+(N.y-P.y)*f;w=widthOf(pk)+(widthOf(nk)-widthOf(pk))*f}
+  else{const Q=P||N;c=Q.y;w=widthOf(P?pk:nk)}
+  if(P&&ovs.lastP!==P){if(ovs.lastP&&Math.abs(P.y-ovs.lastP.y)>600&&!reduce)ovs.pullUntil=performance.now()+420;ovs.lastP=P}
+  ovs.tw0=Math.max(FULL[0],c-w/2);ovs.tw1=Math.min(FULL[1],c+w/2);if(ovs.tw1-ovs.tw0<90){ovs.tw0=ovs.tw1-90}
+  ovs.ty=P?P.y:c;ovs.lab=P?P.d:'';curYear=ovs.ty;if(!ovs.q)ovs.q=requestAnimationFrame(ovTick)}
 const SYMWIN={'1':[-2060,500],'0':[380,880],'i':[1380,1760],'π':[1520,1880],'e':[1560,1900]},SYMDATE={'1':-2000,'0':628,'i':1572,'π':1706,'e':1731};
 function setOv(b){ovs.part=b._pro?'':b._part;clearTimeout(ovs.pb);let w=winOf(b._ch),ty=b._y<=-5000?w[0]:b._y,lab=b._pro?'':b._y<=-5000?'counting':(nodes.find(n=>n.y===b._y)||{}).d||'';
   const sy=b.dataset.sym;ovs.focus='';
@@ -1223,8 +1233,8 @@ function fly(up){cancelAnimationFrame(dockRaf);const[a,b]=lineRects(),from=up?a:
     else{dock='canvas';requestAnimationFrame(()=>{dockEl.style.display='none'})}};
   dockRaf=requestAnimationFrame(step)}
 function ovLoop(){if(ovs.lq)return;const tick=()=>{ovs.lq=0;drawOv();const now=performance.now();let busy=ovs.lockT&&now-ovs.lockT<950;for(const t of LMon.values())if(now<t+2800)busy=true;if(busy)ovs.lq=requestAnimationFrame(tick)};ovs.lq=requestAnimationFrame(tick)}
-function ovTick(){ovs.q=0;const k=reduce?1:.12;ovs.w0+=(ovs.tw0-ovs.w0)*k;ovs.w1+=(ovs.tw1-ovs.w1)*k;ovs.y+=(ovs.ty-ovs.y)*k;drawOv();
-  if(Math.abs(ovs.tw0-ovs.w0)+Math.abs(ovs.tw1-ovs.w1)+Math.abs(ovs.ty-ovs.y)>.05)ovs.q=requestAnimationFrame(ovTick)}
+function ovTick(){ovs.q=0;const k=reduce?1:.12,pull=performance.now()<(ovs.pullUntil||0),T0=pull?FULL[0]:ovs.tw0,T1=pull?FULL[1]:ovs.tw1;ovs.w0+=(T0-ovs.w0)*k;ovs.w1+=(T1-ovs.w1)*k;ovs.y+=(ovs.ty-ovs.y)*k;drawOv();
+  if(pull||Math.abs(ovs.tw0-ovs.w0)+Math.abs(ovs.tw1-ovs.w1)+Math.abs(ovs.ty-ovs.y)>.05)ovs.q=requestAnimationFrame(ovTick)}
 function sizeOv(){const r=ov.getBoundingClientRect();if(!r.width)return;const d=Math.min(devicePixelRatio||1,2);OW=r.width;OH=r.height;ov.width=Math.round(OW*d);ov.height=Math.round(OH*d);og.setTransform(d,0,0,d,0,0);drawOv()}
 function drawOv(){if(!OW)return;const{w0,w1}=ovs,y=22,ym=50,now=performance.now();og.clearRect(0,0,OW,OH);
   const lk=ovs.lockT?clamp((now-ovs.lockT)/900,0,1):1,lab=clamp((lk-.55)/.35,0,1),px=OW-ORm-OL,span=w1-w0;
