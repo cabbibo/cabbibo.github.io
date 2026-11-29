@@ -271,12 +271,13 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="isweep"><p>So stop thinking of a number as a place. Think of it as a move. A move doesn’t need every point named. It carries you across the line, gaps and all.</p></li>
 <li class="beat" data-s="plus2"><p>+2 is two steps right, wherever you start.</p></li>
 <li class="beat" data-s="plus2"><p>So numbers become instructions, not things. 1 means step once. +3 means three steps right.</p></li>
+<li class="beat" data-s="implus"><p>Every number quietly carries a +. 3 is really +3: three steps right from wherever you are. We just don’t write it.</p></li>
 <li class="beat" data-s="plus2"><p>So that’s where + comes from: a way of getting around the line.</p></li>
 </ol></div></section>
 <section class="ch" data-i="5" id="ch-negatives"><header class="div"><p class="rn">II.</p><h2>Taking away</h2><p class="pv">Numbers counted things. What happens when you take away more than you have?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
-<li class="beat" data-s="takeok"><p>Taking away is a step back. Four take away two: two.</p></li>
+<li class="beat" data-s="takeok"><p>Taking away is a step back. Four take away two: two. A − is the same kind of move as a +, the other way.</p></li>
 <li class="beat" data-s="take"><p class="wt">Wait.</p><p>Take three apples from two?</p></li>
 <li class="beat" data-s="take"><p>There’s nothing left to take. That’s impossible.</p></li>
 <li class="beat" data-s="take"><p>But a trader can owe three apples, and a thermometer can read below zero. The ledger needs somewhere to put that.</p></li>
@@ -717,6 +718,7 @@ const STAGES={
   cantor:{cam:[0,0,1,1],on:['cantor']},
   moldy:{cam:[3,.6,3.2,1.3],on:['ground','moldy']},
   moldy2:{cam:[3,.6,3.2,1.3],on:['ground','moldy'],join:1},
+  implus:{cam:[1.6,.4,2.6,1.2],on:['axis','implus']},
   rel:{cam:[1.5,.4,4.6,1.3],on:['axis','neg','rel']},
   eqwords:{cam:[0,0,1,1],on:['eqwords']},
   eqpuzzle:{cam:[1.5,.4,2.6,1.2],on:['axis','neg','eqpuzzle']},
@@ -1081,6 +1083,8 @@ function draw(time,dt){
       for(const[a,d,r]of[[.4,.4,.16],[2.2,.5,.12],[4,.3,.1],[5.3,.55,.09]]){g.beginPath();g.arc(mx+Math.cos(a)*mr*d,my+Math.sin(a)*mr*d,mr*r,0,TAU);g.fill()}g.restore();
     if(!S.join){const a=ease((t-.5)/.4);g.save();g.globalAlpha*=a;tx('≠',X(3),Y(.5),C.b,'center',serif(34));g.restore()}
     else{const ly=Y(.42)-.4*s-18;floats(P.map(([x],i)=>[X(x),ly,'1',1.2+i*.15]),[X(2.95),ly,'5',2.3,C.b],t)}});
+  A('implus',()=>{const t=reduce?9:tsec;for(const n of[1,2,3]){const a=ease((t-.3-n*.3)/.4);if(a>0){g.save();g.globalAlpha*=a*.55;tx('+',X(n)-9,oy+18,C.b,'right','13px '+sans);g.restore()}}
+    const e=ease((t-1.8)/.9),y=oy-28,x0=X(0),x1=X(3*e);if(e>0){ln(x0,y,x1,y,C.a,2);if(e>.9)arrowHead(X(3),y,1,0,C.a);tx('+3',(x0+X(3))/2,y-14,C.a,'center','15px '+sans)}});
   A('rel',()=>{const c=reduce?0:tsec/2.6,k=Math.floor(c)%2,f=c-Math.floor(c),m=ease(Math.min(1,f/.4)),a0=k?1:5,a1=k?5:1,a=a0+(a1-a0)*m,b=a-3,y=oy-28;
     dot(X(a),oy,5,C.ink);dot(X(b),oy,5,C.b);ln(X(a),y,X(b)+6,y,C.a,2);arrowHead(X(b),y,-1,0,C.a);tx('−3',(X(a)+X(b))/2,y-14,C.a,'center','15px '+sans)});
   A('eqwords',()=>{const t=reduce?99:tsec,L=['a square and ten roots','are equal to','thirty-nine units'];
