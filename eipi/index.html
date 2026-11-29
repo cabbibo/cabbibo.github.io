@@ -1545,5 +1545,47 @@ onScroll();sizeOv();
 setTimeout(()=>{try{algReal();algImage()}catch(e){}},3000);
 }
 </script>
+<style>
+html{touch-action:manipulation}
+#ctip{position:fixed;left:50%;bottom:18px;transform:translate(-50%,8px);z-index:9;padding:8px 14px;border-radius:999px;font:13px/1.3 "IBM Plex Mono",ui-monospace,monospace;background:rgba(20,20,20,.82);color:#fff;opacity:0;pointer-events:none;transition:opacity .4s,transform .4s}
+#ctip.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#ctip{transition:none}}
+</style>
+<div id="ctip" role="status" aria-live="polite"></div>
+<script>
+(async function(){
+  var c=null;
+  try{ if(window.claude&&typeof claude.use==='function') c=await claude.use('comments'); }catch(e){}
+  if(!c||typeof c.openComposer!=='function') return;
+  var SKIP='button,input,select,textarea,a,summary,label,#rail,#nav,#loc,#ov,#dock,[data-uncommentable]';
+  var PICK='.beat p,.beat,li,h1,h2,h3,figure,canvas,svg,details,header,section';
+  var lastOpen=0;
+  function open(t){
+    if(!t||!t.closest||t.closest(SKIP)) return;
+    var now=Date.now(); if(now-lastOpen<700) return; lastOpen=now;
+    var el=t.closest(PICK)||t;
+    c.openComposer({element:el}).catch(function(){});
+  }
+  document.addEventListener('dblclick',function(e){ open(e.target); });
+  var lt=0,lx=0,ly=0;
+  document.addEventListener('touchend',function(e){
+    if(e.touches.length||!e.changedTouches.length) return;
+    var t=e.changedTouches[0],now=Date.now();
+    if(now-lt<320&&Math.abs(t.clientX-lx)<30&&Math.abs(t.clientY-ly)<30){
+      lt=0; var el=document.elementFromPoint(t.clientX,t.clientY);
+      if(el&&!el.closest(SKIP)){ e.preventDefault(); open(el); }
+    } else { lt=now; lx=t.clientX; ly=t.clientY; }
+  },{passive:false});
+  var tip=document.getElementById('ctip'), shown=false;
+  try{ shown=localStorage.getItem('eipi-ctip')==='1'; }catch(e){}
+  if(!shown&&tip){
+    var touch=('ontouchstart' in window)||navigator.maxTouchPoints>0;
+    tip.textContent=touch?'Double-tap anywhere to leave a comment':'Double-click anywhere to leave a comment';
+    setTimeout(function(){ tip.classList.add('on'); },2500);
+    setTimeout(function(){ tip.classList.remove('on'); },8000);
+    try{ localStorage.setItem('eipi-ctip','1'); }catch(e){}
+  }
+})();
+</script>
 </body>
 </html>
