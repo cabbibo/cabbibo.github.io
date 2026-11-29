@@ -177,6 +177,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="apples1" data-y="-9999" data-d="counting"><span class="yr">counting</span><p>Counting starts with one. One apple.</p></li>
 <li class="beat" data-s="appdiff"><p>No two apples are the same. Calling each one “one apple” ignores everything that makes it this apple.</p></li>
+<li class="beat" data-s="moldy"><p>You know this already. Offer someone a small moldy apple for a big fresh one, and it won’t feel like a fair swap.</p></li>
+<li class="beat" data-s="moldy2"><p>Still, both count as one apple. Calling them the same is useful, even if it’s a bit of a lie.</p></li>
 <li class="beat" data-s="rod"><p class="wt">Wait.</p><p>Is anything in the world exactly 1? Measure a one-metre rod closely enough and it’s always a little off.</p></li>
 <li class="beat" data-s="rod"><p>1 is an idea we lay over things. That’s what makes it useful: every apple counts the same.</p></li>
 <li class="beat" data-s="unitnum" data-y="-300" data-d="~300 BC"><span class="yr">~300 BC</span><p>Euclid opened his books on numbers with two definitions. A unit is what makes each thing “one”. A number is a multitude made of units.</p>
@@ -594,6 +596,8 @@ const STAGES={
   r2base:{cam:[0,0,1,1],on:['r2base']},
   trword:{cam:[1.6,.35,2.2,1.1],on:['axis','algline','pimark']},
   cantor:{cam:[0,0,1,1],on:['cantor']},
+  moldy:{cam:[3,.6,3.2,1.3],on:['ground','moldy']},
+  moldy2:{cam:[3,.6,3.2,1.3],on:['ground','moldy'],join:1},
   unitnum:{cam:[2.2,.7,3,1.4],on:['ground','unitnum']},
   unit2:{cam:[1.5,.35,2,1],on:['axis','unit2']},
   unit1:{cam:[1.5,.35,2,1],on:['axis','unit2'],lit1:1},
@@ -924,6 +928,14 @@ function draw(time,dt){
     tx('…',34,30+L.length*24,C.mute,'left',serif(17));const y=H*.62,x0=W*.45,x1=W-16;ln(x0,y,x1,y,C.ink,1.5);
     for(let k=0;k<120;k++){const v=rnd(k+11),a=.25+.5*(.5+.5*Math.sin(time*1.5+k*1.7));g.save();g.globalAlpha*=a;dot(x0+v*(x1-x0),y,1.4,C.b);g.restore()}
     });
+  A('moldy',()=>{const t=reduce?9:tsec,j=S.join?ease((t-.3)/1):0,big=[[1.6,.38],[1.2,.28]],P=[[.7,.26],[1.9,.33],[3,.22],[4.1,.3],[5.2,.27]];
+    const bx=1.9+(1.9-1.9)*j,by=.48+(.42-.48)*j,sx=4+(4.1-4)*j;
+    if(j>0){P.forEach(([x,r],i)=>{if(i===1||i===3)return;g.save();g.globalAlpha*=j;apple(X(x),Y(.42),r*s,C.apple,1);g.restore()})}
+    apple(X(bx),Y(by),(.38-(.38-.33)*j)*s,C.apple,1);
+    const mx=X(sx+.1*(1-j)),my=Y(.42),mr=.2*s;g.save();g.globalAlpha*=.9;apple(mx,my,mr,'',1);g.fillStyle='#8a6a3a';g.globalAlpha=.55;g.beginPath();g.arc(mx,my,mr,0,TAU);g.fill();g.globalAlpha=.8;g.fillStyle='#7d8a6a';
+      for(const[a,d,r]of[[.4,.4,.16],[2.2,.5,.12],[4,.3,.1],[5.3,.55,.09]]){g.beginPath();g.arc(mx+Math.cos(a)*mr*d,my+Math.sin(a)*mr*d,mr*r,0,TAU);g.fill()}g.restore();
+    if(!S.join){const a=ease((t-.5)/.4);g.save();g.globalAlpha*=a;tx('≠',X(3),Y(.5),C.b,'center',serif(34));g.restore()}
+    else{const ly=Y(.42)-.4*s-18;floats(P.map(([x],i)=>[X(x),ly,'1',1.2+i*.15]),[X(2.95),ly,'5',2.3,C.b],t)}});
   A('unitnum',()=>{const r=.24*s;apple(X(.6),Y(.3),r,C.apple,1);tx('unit',X(.6),oy+18,C.ink,'center',serif(16,1));
     const P=[[2.6,.3],[3.15,.3],[3.7,.3],[2.88,.78],[3.42,.78],[3.15,1.26]],t=reduce?9:tsec;P.forEach(([x,y],i)=>{const a=ease((t-.3-i*.15)/.3);if(a<=0)return;g.save();g.globalAlpha*=a;apple(X(x),Y(y),r,C.apple,1);g.restore()});
     tx('number',X(3.15),oy+18,C.ink,'center',serif(16,1))});
