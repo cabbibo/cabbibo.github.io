@@ -212,6 +212,10 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="unitstep"><p class="wt">Wait.</p><p>How far is 3 from 0?</p></li>
 <li class="beat" data-s="unitstep"><p>Three steps. But how big is a step? That’s what 1 decides. Change the size of 1 and every number moves with it.</p></li>
 <li class="beat" data-s="unitstep"><p>Without a 1, there’s no “how far”.</p></li>
+<li class="beat" data-s="ofwhat"><p class="wt">One of what?</p><p>1 apple. 1 banana. 1 horse. The 1 is the same each time.</p></li>
+<li class="beat" data-s="kmmi"><p>1 kilometre and 1 mile are both “1”, and not the same distance: a mile is about 1.61 km. The number doesn’t say how big a step is. The unit does.</p></li>
+<li class="beat" data-s="noaxis"><p>That’s why unlabelled graph axes drive people mad. 3 of what?</p></li>
+<li class="beat" data-s="noaxis"><p>Maths gets its power by dropping the “of what”. Numbers aren’t things. They’re what all those things share.</p></li>
 <li class="beat" data-s="unitstep"><p>So that’s where 1 comes from: where counting starts, and the step that sets the scale.</p></li>
 <li class="beat recap" data-s="unitstep"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Count.</li><li>Treat different things as the same kind.</li><li>Say how far, once there’s a step.</li></ul><p class="rk">This opened</p><p>Arithmetic, and number theory: whole numbers built out of units, and the primes. Today, large primes keep messages and payments private.</p><div class="kit"><span class="new"><b>+1</b> count</span></div></div></li>
 </ol></div></section>
@@ -598,6 +602,9 @@ const STAGES={
   cantor:{cam:[0,0,1,1],on:['cantor']},
   moldy:{cam:[3,.6,3.2,1.3],on:['ground','moldy']},
   moldy2:{cam:[3,.6,3.2,1.3],on:['ground','moldy'],join:1},
+  ofwhat:{cam:[0,0,1,1],on:['ofwhat']},
+  kmmi:{cam:[1,.35,1.3,.75],on:['kmmi']},
+  noaxis:{cam:[0,0,1,1],on:['noaxis']},
   unitnum:{cam:[2.2,.7,3,1.4],on:['ground','unitnum']},
   unit2:{cam:[1.5,.35,2,1],on:['axis','unit2']},
   unit1:{cam:[1.5,.35,2,1],on:['axis','unit2'],lit1:1},
@@ -939,6 +946,20 @@ function draw(time,dt){
       for(const[a,d,r]of[[.4,.4,.16],[2.2,.5,.12],[4,.3,.1],[5.3,.55,.09]]){g.beginPath();g.arc(mx+Math.cos(a)*mr*d,my+Math.sin(a)*mr*d,mr*r,0,TAU);g.fill()}g.restore();
     if(!S.join){const a=ease((t-.5)/.4);g.save();g.globalAlpha*=a;tx('≠',X(3),Y(.5),C.b,'center',serif(34));g.restore()}
     else{const ly=Y(.42)-.4*s-18;floats(P.map(([x],i)=>[X(x),ly,'1',1.2+i*.15]),[X(2.95),ly,'5',2.3,C.b],t)}});
+  A('ofwhat',()=>{const t=reduce?0:time,ph=(t/1.6)%3,k=Math.floor(ph),f=ph-k,cx=W/2,cy=H*.66,r=Math.min(W,H)*.11;tx('1',cx,H*.26,C.ink,'center','300 '+Math.round(H*.24)+'px Newsreader,Georgia,serif');
+    const a=Math.min(1,Math.sin(PI*clamp(f,0,1))*2.2);g.save();g.globalAlpha*=a;
+    if(k===0)apple(cx,cy,r,C.apple,1);
+    else if(k===1){g.strokeStyle='#e7c23a';g.lineWidth=r*.55;g.lineCap='round';g.beginPath();g.arc(cx,cy-r*.9,r*1.3,PI*.25,PI*.75);g.stroke();ln(cx+r*.9,cy+r*.05,cx+r*1.05,cy-r*.15,C.stem,2)}
+    else{g.fillStyle=C.ink;const u=r/1.1;g.beginPath();g.moveTo(cx-1.2*u,cy-.2*u);g.lineTo(cx+.7*u,cy-.3*u);g.lineTo(cx+1*u,cy-1.1*u);g.lineTo(cx+1.5*u,cy-.9*u);g.lineTo(cx+1.1*u,cy-.1*u);g.lineTo(cx+.9*u,cy+.35*u);g.lineTo(cx-1.1*u,cy+.35*u);g.lineTo(cx-1.4*u,cy+.1*u);g.closePath();g.fill();
+      for(const lx of[-.95,-.6,.45,.75])g.fillRect(cx+lx*u,cy+.3*u,u*.13,u*.85);g.beginPath();g.moveTo(cx-1.25*u,cy-.15*u);g.quadraticCurveTo(cx-1.8*u,cy+.2*u,cx-1.6*u,cy+.75*u);g.lineWidth=u*.12;g.strokeStyle=C.ink;g.stroke()}
+    g.restore();tx(['apple','banana','horse'][k],cx,H*.9,C.mute,'center',serif(16,1))});
+  A('kmmi',()=>{const t=reduce?3:(tsec%4.4),e=ease((t-1.4)/.9)*(1-ease((t-3.6)/.6)),L=1+.609344*e;ln(0,oy,W,oy,C.mute);ring(X(0),oy,6,C.ink,1.25);
+    ln(X(0),oy-14,X(L),oy-14,e>.5?C.b:C.a,3);ln(X(L),oy-20,X(L),oy-8,e>.5?C.b:C.a,1.5);tx(e>.5?'1 mi':'1 km',X(L/2),oy-30,e>.5?C.b:C.a,'center','15px '+sans);
+    g.save();g.globalAlpha*=.5;g.setLineDash([2,4]);ln(X(1),oy-22,X(1),oy+6,C.mute);g.setLineDash([]);g.restore();tx('1.61 km',X(1.609),oy+20,C.mute,'center','12px '+sans)});
+  A('noaxis',()=>{const x0=W*.24,y0=H*.8,w=W*.56,h=H*.6;ln(x0,y0,x0+w,y0,C.ink,1.25);ln(x0,y0,x0,y0-h,C.ink,1.25);
+    for(let k=1;k<=3;k++){const y=y0-h*k/3.4;ln(x0-4,y,x0,y,C.ink);tx(''+k,x0-10,y,C.mute,'right','12px '+sans)}
+    g.strokeStyle=C.a;g.lineWidth=2;g.beginPath();const pts=[0,.25,.2,.55,.5,.85];pts.forEach((v,i)=>{const x=x0+w*(i+.5)/pts.length,y=y0-h*v*.9;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
+    const p=reduce?1:.6+.4*Math.sin(time*2.4);g.save();g.globalAlpha*=p;tx('?',x0-26,y0-h*.55,C.b,'center',serif(28,1));tx('?',x0+w/2,y0+24,C.b,'center',serif(24,1));g.restore()});
   A('unitnum',()=>{const r=.24*s;apple(X(.6),Y(.3),r,C.apple,1);tx('unit',X(.6),oy+18,C.ink,'center',serif(16,1));
     const P=[[2.6,.3],[3.15,.3],[3.7,.3],[2.88,.78],[3.42,.78],[3.15,1.26]],t=reduce?9:tsec;P.forEach(([x,y],i)=>{const a=ease((t-.3-i*.15)/.3);if(a<=0)return;g.save();g.globalAlpha*=a;apple(X(x),Y(y),r,C.apple,1);g.restore()});
     tx('number',X(3.15),oy+18,C.ink,'center',serif(16,1))});
