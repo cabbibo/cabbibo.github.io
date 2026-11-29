@@ -81,6 +81,8 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 .who div{background:var(--soft);border-radius:14px;padding:14px 16px;margin-top:8px;font-size:16px;line-height:1.5}
 .who div p+p{margin-top:8px}
 .who.word summary{border-style:dashed}
+.who.aside summary{border-style:dotted}
+.who.aside summary::before{content:"~"}
 .who.word summary b{font-weight:400;font-style:italic}
 .who.word summary::before{content:"Aa";font:italic 12px Newsreader,Georgia,serif;width:auto;color:var(--mute)}
 .who.word[open] summary::before{content:"Aa"}
@@ -244,6 +246,9 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <li class="beat" data-s="zmove"><p>Add nothing, and nothing changes. +0 leaves every number where it was.</p></li>
 <li class="beat" data-s="born0"><p>Back to the line from the start, made of points. One point alone is just “here”.</p></li>
 <li class="beat" data-s="born1"><p>Put zero on it as an anchor, and one as a step.</p></li>
+<li class="beat" data-s="zshift"><p>Where you put 0 is a choice. 0 °C and 0 °F are different temperatures. Height starts at sea level, the day at midnight. The calendar has no year zero at all: 1 BC is followed by AD 1.</p></li>
+<li class="beat" data-s="zshift"><p>Zero is where you decide to start measuring. A few zeros are real floors: nothing can be colder than absolute zero.</p>
+<details class="who aside"><summary><b>Aside</b> a local zero?</summary><div><p>Physicists treat the lowest-energy state of empty space, the vacuum, as zero. The measured masses of the Higgs boson and the top quark suggest our vacuum may only be metastable: a local low point, not the lowest one.</p><p>If so, it could one day drop to a lower state, but that is thought to be extremely unlikely on any timescale that matters. It’s a hypothesis, still being tested. Our zero might only be a local zero.</p></div></details></li>
 <li class="beat" data-s="born2"><p>Now every point has a place you can measure from 0, in steps of 1. Every point is a possible number.</p></li>
 <li class="beat" data-s="zcenter"><p>Zero sits at the centre of that line. Every stretch and turn to come happens around it.</p></li>
 <li class="beat" data-s="zcenter"><p>One move breaks: dividing by zero. How many nothings make 6? No amount does.</p></li>
@@ -605,6 +610,7 @@ const STAGES={
   cantor:{cam:[0,0,1,1],on:['cantor']},
   moldy:{cam:[3,.6,3.2,1.3],on:['ground','moldy']},
   moldy2:{cam:[3,.6,3.2,1.3],on:['ground','moldy'],join:1},
+  zshift:{cam:[1,.35,4,1.2],on:['zshift']},
   roman1:{cam:[0,0,1,1],on:['roman'],rv:1},
   roman2:{cam:[0,0,1,1],on:['roman'],rv:2},
   ofwhat:{cam:[0,0,1,1],on:['ofwhat']},
@@ -951,6 +957,9 @@ function draw(time,dt){
       for(const[a,d,r]of[[.4,.4,.16],[2.2,.5,.12],[4,.3,.1],[5.3,.55,.09]]){g.beginPath();g.arc(mx+Math.cos(a)*mr*d,my+Math.sin(a)*mr*d,mr*r,0,TAU);g.fill()}g.restore();
     if(!S.join){const a=ease((t-.5)/.4);g.save();g.globalAlpha*=a;tx('≠',X(3),Y(.5),C.b,'center',serif(34));g.restore()}
     else{const ly=Y(.42)-.4*s-18;floats(P.map(([x],i)=>[X(x),ly,'1',1.2+i*.15]),[X(2.95),ly,'5',2.3,C.b],t)}});
+  A('zshift',()=>{const Sq=[0,2,-1,1],c=reduce?0:time/2,k=Math.floor(c)%4,f=c-Math.floor(c),m=ease(Math.min(1,f/.55)),oo=Sq[k]+(Sq[(k+1)%4]-Sq[k])*m,hold=f>.6||reduce;ln(0,oy,W,oy,C.ink,1.25);
+    for(let x=-3;x<=6;x++){dot(X(x),oy,3,C.ink);const v=Math.round(x-oo);g.save();g.globalAlpha*=hold?1:.25;tx(minus(v),X(x),oy+20,v===0?C.b:C.mute,'center','13px '+sans);g.restore()}
+    ring(X(oo),oy,9,C.b,1.5);tx('0',X(oo),oy-22,C.b,'center','15px '+sans)});
   A('roman',()=>{const rv=S.rv||lastRV;if(S.rv)lastRV=S.rv;const t=reduce?99:tsec,R1=rv===1?'MDCCCLXXXVIII':'MVII',A1=rv===1?'1888':'1007',n=Math.min(R1.length,Math.floor(t*9));
     const fs=Math.min(34,(W-32)/(R1.length*.72));tx('Roman',W/2,H*.2,C.mute,'center','13px '+sans);g.font=serif(fs);g.textAlign='center';g.textBaseline='middle';g.fillStyle=C.ink;g.fillText(R1.slice(0,n),W/2,H*.34);
     const a=ease((t-R1.length/9-.2)/.4);if(a>0){g.save();g.globalAlpha*=a;tx('with zero',W/2,H*.58,C.mute,'center','13px '+sans);
