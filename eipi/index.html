@@ -584,10 +584,10 @@ const STAGES={
   peq:{cam:[0,0,3,1.2],on:['prise']},
   sym:{cam:[0,0,3,1.2],on:['symfly']},
   names3:{cam:[1.5,.7,2.2,1.3],on:['ground','names3']},
-  g10:{cam:[0,0,1,1],on:['groups'],base:10},
-  g12:{cam:[0,0,1,1],on:['groups'],base:12},
-  g60:{cam:[0,0,1,1],on:['groups'],base:60},
-  g2:{cam:[0,0,1,1],on:['groups'],base:2},
+  g10:{cam:[0,0,1,1],on:['baseg'],base:10},
+  g12:{cam:[0,0,1,1],on:['baseg'],base:12},
+  g60:{cam:[0,0,1,1],on:['baseg'],base:60},
+  g2:{cam:[0,0,1,1],on:['baseg'],base:2},
   unitstep:{cam:[1.6,.35,2.2,1],on:['unitstep']},
   born0:{cam:[0,.2,2.4,1],on:['born'],bp:0},
   born1:{cam:[.5,.2,2.4,1],on:['born'],bp:1},
@@ -900,7 +900,7 @@ function draw(time,dt){
   A('names3',()=>{const t=reduce?9:tsec;for(const n of[1,2,3])apple(X(n),Y(.32),.24*s,C.apple,1);
     const N=['|||','3','III','三','three','trois','drei','11₂'],cx=X(2),cy=Y(.32)-.24*s-26;
     floats(N.map((l,i)=>{const a=-PI*.95+i*(PI*.9/(N.length-1));return[cx+Math.cos(a)*W*.36,cy+Math.sin(a)*H*.32+H*.18,l,.2+i*.22]}),[cx,cy,'3',2.4,C.b],t)});
-  A('groups',()=>{const base=S.base||lastBase;if(S.base)lastBase=S.base;const N=13,t=reduce?9:tsec,r=Math.min(9,W/40),gap=r*2.3;
+  A('baseg',()=>{const base=S.base||lastBase;if(S.base)lastBase=S.base;const N=13,t=reduce?9:tsec,r=Math.min(9,W/40),gap=r*2.3;
     const full=Math.floor(N/base),rest=N%base,y0=H*.3;let x=W/2-((Math.min(N,base>N?N:base)+(rest?rest+1.5:0))*gap)/2;
     const groups=[];if(base===2)groups.push(N);else{for(let k=0;k<full;k++)groups.push(base);if(rest)groups.push(rest)}
     let i=0;const tot=groups.reduce((a,b)=>a+b,0);const width=tot*gap+(groups.length-1)*gap*1.4;x=W/2-width/2+gap/2;
@@ -979,11 +979,6 @@ function draw(time,dt){
   A('halve',()=>{const per=.9,cyc=2*per+2,t=reduce?cyc:(tsec%cyc),k2=Math.min(2,t/per),kk=Math.floor(k2)+(k2<2?ease(k2%1):0),f=Math.pow(.5,kk);
     ring(ox,oy,7,C.ink,1.25);for(const n of[1,2,3]){const r=Math.max(2,.24*s*f);apple(X(n*f),oy-r-3,r,C.apple,f>.3?1:0);g.save();g.globalAlpha*=.5;dot(X(n),oy,2.5,C.mute);g.restore()}
     const ly=Y(.75);floats([[X(1.5),ly,'×½',.45],[X(.9),ly,'×½',per+.45]],[X(1.1),ly-4,'×¼',2*per+.2],t);
-    if(t>2*per)tx('¼',X(.25),oy+18,C.b,'center','14px '+sans);tx('½',X(.5),oy+18,C.mute,'center','14px '+sans)});
-  A('halve',()=>{const per=.9,cyc=2*per+2,t=reduce?cyc:(tsec%cyc),k2=Math.min(2,t/per),x=Math.pow(.5,Math.floor(k2)+ease(k2%1)*(k2<2?1:0));
-    const xs=[1,.5,.25];dot(X(1),oy,3,C.mute);for(let j=0;j<Math.floor(k2);j++){g.setLineDash([2,4]);g.strokeStyle=C.a;g.lineWidth=1.25;g.beginPath();g.ellipse(X((xs[j]+xs[j+1])/2),oy,(xs[j]-xs[j+1])/2*s,.22*s,0,PI,TAU);g.stroke();g.setLineDash([])}
-    dot(X(x),oy-Math.sin(PI*(k2%1))*.22*s*(k2<2?1:0),6,C.b);
-    const ly=Y(.3)-6;floats([[X(.75),ly,'×½',.45],[X(.375),ly,'×½',per+.45]],[X(.55),ly-4,'×¼',2*per+.2],t);
     if(t>2*per)tx('¼',X(.25),oy+18,C.b,'center','14px '+sans);tx('½',X(.5),oy+18,C.mute,'center','14px '+sans)});
   A('frac',()=>{const x0=cam.cx-W/2/s,x1=cam.cx+W/2/s,w=x1-x0;let q=Math.floor(Math.sqrt(5000/w));if(stage==='frac')q=Math.min(q,1+Math.floor((reduce?60:tsec)*5),40);else if(stage==='square')q=Math.min(q,40);
     g.strokeStyle=C.mute;g.lineWidth=1;g.beginPath();
