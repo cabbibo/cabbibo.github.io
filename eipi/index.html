@@ -234,6 +234,7 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 <details class="who"><summary><b>Euclid</b> c. 300 BC</summary><div><p>Almost nothing is known of his life, except that he taught in Alexandria. His <i>Elements</i> runs to thirteen books and stayed at the centre of mathematics teaching for about two thousand years, with more than a thousand printed editions since 1482.</p>
 <p>Books VII to IX are about numbers, including the proof that the primes never run out.</p>
 <p>A later story, told by Proclus some seven centuries on: a king asked for a shorter way into geometry, and Euclid said there is no royal road.</p></div></details></li>
+<li class="beat" data-s="unithop"><p>A unit is a promise to treat different things as the same. Big apple, small apple, moldy apple: each counts as one.</p></li>
 <li class="beat" data-s="unit2"><p>So a number meant many. 2 was the first number. One was what numbers were made of, not one of them.</p>
 <details class="who"><summary><b>Chrysippus</b> c. 280–207 BC</summary><div><p>A Stoic philosopher who argued that one is a number too. It took a long time for that to catch on.</p></div></details><details class="who word"><summary><b>arithmos</b></summary><div><p>Euclid’s Greek words were <i>monas</i>, unity, and <i>arithmos</i>, number. <i>Arithmos</i> gave us arithmetic: the art of numbers.</p></div></details></li>
 <li class="beat" data-s="unitnum" data-y="630" data-d="~630"><span class="yr">~630</span><p>Centuries later, Isidore of Seville still wrote that one is the seed of number, but not a number.</p></li>
@@ -711,6 +712,7 @@ const STAGES={
   ofwhat:{cam:[0,0,1,1],on:['ofwhat']},
   kmmi:{cam:[1,.35,1.3,.75],on:['kmmi']},
   noaxis:{cam:[0,0,1,1],on:['noaxis']},
+  unithop:{cam:[2,.6,2.6,1.3],on:['ground','unithop']},
   unitnum:{cam:[2.2,.7,3,1.4],on:['ground','unitnum']},
   unit2:{cam:[1.5,.35,2,1],on:['axis','unit2']},
   unit1:{cam:[1.5,.35,2,1],on:['axis','unit2'],lit1:1},
@@ -802,7 +804,9 @@ function floats(items,merge,t,col){col=col||C.ink;const m=merge?ease((t-merge[3]
   for(const[x,y,label,t0]of items){const a=ease((t-t0)/.35);if(a<=0)continue;const px=x+(merge?(merge[0]-x)*m:0),py=y-(1-a)*10+(merge?(merge[1]-y)*m:0);
     g.save();g.globalAlpha*=a*(1-m);tx(label,px,py,col,'center','15px '+sans);g.restore()}
   if(merge&&m>0){g.save();g.globalAlpha*=m;tx(merge[2],merge[0],merge[1]-(1-m)*4,merge[4]||col,'center','17px '+sans);g.restore()}}
-function apple(x,y,r,col,leaf){dot(x,y,r,C.apple);if(leaf>.05){ln(x,y-r*.85,x+r*.12,y-r*1.35,C.stem,Math.max(1.2,r*.1));g.fillStyle=C.leaf;g.beginPath();g.ellipse(x+r*.42,y-r*1.2,r*.32,r*.14,-.5,0,TAU);g.fill()}}
+function apple(x,y,r,col,leaf,fixed){const wx=s?cam.cx+(x-W/2)/s:x,wy=s?cam.cy-(y-H/2)/s:y,sd=fixed===1?.5:typeof fixed==='number'&&fixed>1?rnd(fixed):rnd(Math.round(wx*2)*7.31+Math.round(wy*2)*13.17+3),k=fixed===1?1:.86+.28*sd,rot=fixed===1?0:(rnd(sd*91.7)-.5)*.55,tint=fixed===1?0:rnd(sd*57.3)*.16;r*=k;
+  dot(x,y,r,C.apple);if(tint>.02){g.save();g.globalAlpha*=tint;dot(x,y,r,C.stem);g.restore()}
+  if(leaf>.05){g.save();g.translate(x,y);g.rotate(rot);ln(0,-r*.85,r*.12,-r*1.35,C.stem,Math.max(1.2,r*.1));g.fillStyle=C.leaf;g.beginPath();g.ellipse(r*.42,-r*1.2,r*.32*(.85+.3*rnd(sd*7)),r*.14,-.5,0,TAU);g.fill();g.restore()}}
 function halfApple(x,y,r,dir){const a0=dir<0?PI/2:-PI/2,a1=dir<0?PI*1.5:PI/2;g.fillStyle=C.apple;g.beginPath();g.moveTo(x,y);g.arc(x,y,r,a0,a1);g.closePath();g.fill();
   g.fillStyle=C.flesh;g.beginPath();g.moveTo(x,y);g.arc(x,y,r*.84,a0,a1);g.closePath();g.fill();
   g.save();g.globalAlpha*=.35;g.fillStyle=C.stem;g.beginPath();g.ellipse(x+dir*r*.14,y,r*.11,r*.3,0,0,TAU);g.fill();g.restore();
@@ -893,7 +897,7 @@ function draw(time,dt){
 
   /* negatives */
   A('apples',()=>{const m=st.morph,n=st.apples;for(let j=1;j<=Math.ceil(n-.01);j++){const al=Math.min(1,n-j+1);if(al<=0)continue;
-      g.globalAlpha=L.apples*al*(1-.75*st.dim);const r=(1-m)*.3*s+m*5;apple(X(j),Y((1-m)*.42),r,C.b,1-m)}
+      g.globalAlpha=L.apples*al*(1-.75*st.dim);const r=(1-m)*.3*s+m*5;apple(X(j),Y((1-m)*.42),r,C.b,1-m,10+j*3.7)}
     if(st.morph<.5){g.globalAlpha=L.apples;const ly=Y(.42)-.3*s-18;
       if(stage==='apples2')floats([[X(1),ly,'+1',.2],[X(2),ly,'+1',.6]],[X(1.5),ly,'2',1.4],tsec);
       const res=(v,x,col,t0)=>{const a=ease((tsec-t0)/.5);if(a>0){g.save();g.globalAlpha=L.apples*a;tx(v,X(x),oy+22,col,'center','17px '+sans);g.restore()}};
@@ -931,7 +935,7 @@ function draw(time,dt){
       tx(lab,10,y-40,col,'left','16px '+sans);
       starts.forEach((p,j)=>{const q=f(p),x0=X(p),x1=X(p+(q-p)*e),ay=y-20-j*12;if(e>0){ln(x0,ay,x1,ay,col,1.5);if(x1-x0>8)arrowHead(x1,ay,1,0,col);
           if(e>.95)tx('+'+(q-p),x1+14,ay,col,'left','12px '+sans)}
-        g.save();g.globalAlpha*=.5;dot(x0,y,2.5,C.mute);g.restore();apple(X(p+(q-p)*e),y-6,6,C.apple,1)});
+        g.save();g.globalAlpha*=.5;dot(x0,y,2.5,C.mute);g.restore();apple(X(p+(q-p)*e),y-6,6,C.apple,1,20+p*4.3)});
       if(zero){ring(X(0),y,8,col,1.25);tx('stays',X(0),y+30,col,'center','12px '+sans)}g.restore()};
     const eA=mode==='add'?ease((t-.4)/1):1,eM=mode==='mul'?ease((t-.4)/1.2):0;
     row(yT,[0,1,2],p=>p+2,C.a,eA,'+2',mode==='add'?1:.55,false);
@@ -1085,6 +1089,11 @@ function draw(time,dt){
     for(let k=1;k<=3;k++){const y=y0-h*k/3.4;ln(x0-4,y,x0,y,C.ink);tx(''+k,x0-10,y,C.mute,'right','12px '+sans)}
     g.strokeStyle=C.a;g.lineWidth=2;g.beginPath();const pts=[0,.25,.2,.55,.5,.85];pts.forEach((v,i)=>{const x=x0+w*(i+.5)/pts.length,y=y0-h*v*.9;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
     const p=reduce?1:.6+.4*Math.sin(time*2.4);g.save();g.globalAlpha*=p;tx('?',x0-26,y0-h*.55,C.b,'center',serif(28,1));tx('?',x0+w/2,y0+24,C.b,'center',serif(24,1));g.restore()});
+  A('unithop',()=>{const P=[[.8,.36],[2,.2],[3.2,.24]],t=reduce?0:tsec,k=Math.floor(t/1.3)%3,f=(t/1.3)%1;
+    apple(X(P[0][0]),Y(.42),P[0][1]*s,C.apple,1,1);apple(X(P[1][0]),Y(.42),P[1][1]*s,C.apple,1,1);
+    const mx=X(P[2][0]),my=Y(.42),mr=P[2][1]*s;apple(mx,my,mr,'',1,1);g.save();g.fillStyle='#8a6a3a';g.globalAlpha=.5;g.beginPath();g.arc(mx,my,mr,0,TAU);g.fill();g.globalAlpha=.8;g.fillStyle='#7d8a6a';for(const[a,d,r]of[[.4,.4,.16],[2.2,.5,.12],[4,.3,.1]]){g.beginPath();g.arc(mx+Math.cos(a)*mr*d,my+Math.sin(a)*mr*d,mr*r,0,TAU);g.fill()}g.restore();
+    P.forEach(([x],i)=>{const seen=reduce||i<k||(i===k&&f>.3);if(seen)tx('= 1',X(x),oy+20,C.b,'center','15px '+sans)});
+    const ka=k===0?0:k-1,from=P[k===0?2:k-1][0],to=P[k][0],e=ease(Math.min(1,f/.35)),lx=from+(to-from)*e,ly=Y(.42)-.42*s-18-Math.sin(PI*e)*14;tx('unit',X(lx),ly,C.ink,'center',serif(16,1))});
   A('unitnum',()=>{const r=.24*s;apple(X(.6),Y(.3),r,C.apple,1);tx('unit',X(.6),oy+18,C.ink,'center',serif(16,1));
     const P=[[2.6,.3],[3.15,.3],[3.7,.3],[2.88,.78],[3.42,.78],[3.15,1.26]],t=reduce?9:tsec;P.forEach(([x,y],i)=>{const a=ease((t-.3-i*.15)/.3);if(a<=0)return;g.save();g.globalAlpha*=a;apple(X(x),Y(y),r,C.apple,1);g.restore()});
     tx('number',X(3.15),oy+18,C.ink,'center',serif(16,1))});
@@ -1126,7 +1135,7 @@ function draw(time,dt){
       const ly=y-r-18;floats([[X(1-.5*sp)-r*.5,ly,'½',1.6],[X(1)+r*.5,ly,'½',1.9]],[X(.75),ly,'1',2.9],tsec)}
     const q=ease((tsec-2)/.5);if(q>0){g.save();g.globalAlpha*=q;dot(X(.5),oy,5,C.b);tx('½',X(.5),oy+18,C.b,'center','14px '+sans);g.restore()}});
   A('halve',()=>{const per=.9,cyc=2*per+2,t=reduce?cyc:(tsec%cyc),k2=Math.min(2,t/per),kk=Math.floor(k2)+(k2<2?ease(k2%1):0),f=Math.pow(.5,kk);
-    ring(ox,oy,7,C.ink,1.25);for(const n of[1,2,3]){const r=Math.max(2,.24*s*f);apple(X(n*f),oy-r-3,r,C.apple,f>.3?1:0);g.save();g.globalAlpha*=.5;dot(X(n),oy,2.5,C.mute);g.restore()}
+    ring(ox,oy,7,C.ink,1.25);for(const n of[1,2,3]){const r=Math.max(2,.24*s*f);apple(X(n*f),oy-r-3,r,C.apple,f>.3?1:0,30+n*5.9);g.save();g.globalAlpha*=.5;dot(X(n),oy,2.5,C.mute);g.restore()}
     const ly=Y(.75);floats([[X(1.5),ly,'×½',.45],[X(.9),ly,'×½',per+.45]],[X(1.1),ly-4,'×¼',2*per+.2],t);
     if(t>2*per)tx('¼',X(.25),oy+18,C.b,'center','14px '+sans);tx('½',X(.5),oy+18,C.mute,'center','14px '+sans)});
   A('frac',()=>{const x0=cam.cx-W/2/s,x1=cam.cx+W/2/s,w=x1-x0;let q=Math.floor(Math.sqrt(5000/w));if(stage==='frac')q=Math.min(q,1+Math.floor((reduce?60:tsec)*5),40);else if(stage==='square')q=Math.min(q,40);
