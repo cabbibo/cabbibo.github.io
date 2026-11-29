@@ -6,7 +6,7 @@
 <title>e^iπ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE plain talk, a notebook kept by hand
    IDEA a timeline with one drawing that keeps growing beside it: apples, a line, a plane, a circle, a spiral
@@ -142,8 +142,12 @@ button:focus-visible,summary:focus-visible{outline:2px solid var(--a);outline-of
 .orig{font-size:15px;color:var(--mute);margin-top:6px!important}
 .beat.recap{padding-left:0;margin:8svh 0 32svh}
 .beat.recap::before{display:none}
-.rc{position:relative;z-index:1;background:var(--bg);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:30px 4px 30px 86px}
-.rc .rk{font-style:italic;color:var(--mute);font-size:16px}
+.rc{position:relative;z-index:1;margin:0 14px 0 74px;padding:22px 20px 24px;background:var(--soft);border:1px solid color-mix(in srgb,var(--b) 35%,var(--line));border-radius:18px;animation:rcglow 5s ease-in-out infinite}
+@keyframes rcglow{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--b) 0%,transparent)}50%{box-shadow:0 0 22px 1px color-mix(in srgb,var(--b) 24%,transparent)}}
+.rc .rk{font:500 12px/1.3 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.02em;color:var(--b)}
+.rc .kit span{background:var(--bg);font-family:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+@media(max-width:420px){.rc{margin-left:70px;margin-right:10px;padding:18px 16px 20px}}
+@media(prefers-reduced-motion:reduce){.rc{animation:none}}
 .rc p+p{margin-top:6px}.rc p+.rk{margin-top:18px}
 .rc .nx{margin-top:20px}
 .can{list-style:none;margin:6px 0 0;padding:0}
