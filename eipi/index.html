@@ -900,17 +900,20 @@ function draw(time,dt){
   A('names3',()=>{const t=reduce?9:tsec;for(const n of[1,2,3])apple(X(n),Y(.32),.24*s,C.apple,1);
     const N=['|||','3','III','三','three','trois','drei','11₂'],cx=X(2),cy=Y(.32)-.24*s-26;
     floats(N.map((l,i)=>{const a=-PI*.95+i*(PI*.9/(N.length-1));return[cx+Math.cos(a)*W*.36,cy+Math.sin(a)*H*.32+H*.18,l,.2+i*.22]}),[cx,cy,'3',2.4,C.b],t)});
-  A('baseg',()=>{const base=S.base||lastBase;if(S.base)lastBase=S.base;const N=13,t=reduce?9:tsec,r=Math.min(9,W/40),gap=r*2.3;
-    const full=Math.floor(N/base),rest=N%base,y0=H*.3;let x=W/2-((Math.min(N,base>N?N:base)+(rest?rest+1.5:0))*gap)/2;
-    const groups=[];if(base===2)groups.push(N);else{for(let k=0;k<full;k++)groups.push(base);if(rest)groups.push(rest)}
-    let i=0;const tot=groups.reduce((a,b)=>a+b,0);const width=tot*gap+(groups.length-1)*gap*1.4;x=W/2-width/2+gap/2;
-    groups.forEach((n,gi)=>{const gx0=x-gap*.6;for(let k=0;k<n;k++){const a=ease((t-.1-i*.04)/.3);g.save();g.globalAlpha*=a;apple(x,y0,r,C.apple,1);g.restore();x+=gap;i++}
-      if(gi<full&&base!==2){g.strokeStyle=C.ink;g.lineWidth=1.25;g.beginPath();if(g.roundRect)g.roundRect(gx0,y0-r*2.2,x-gx0-gap*.4,r*3.6,8);else g.rect(gx0,y0-r*2.2,x-gx0-gap*.4,r*3.6);g.stroke()}
-      x+=gap*1.4});
-    const name=base===60?'':N.toString(base);const a=ease((t-.9)/.4);g.save();g.globalAlpha*=a;
-    if(base===60){const cx=W/2,cy=H*.66;g.fillStyle=C.ink;g.save();g.translate(cx-26,cy);g.beginPath();g.moveTo(10,-12);g.lineTo(-10,0);g.lineTo(10,12);g.closePath();g.fill();g.restore();
-      for(let k=0;k<3;k++){g.beginPath();g.moveTo(cx-4+k*11,cy-14);g.lineTo(cx+6+k*11,cy-14);g.lineTo(cx+1+k*11,cy+14);g.closePath();g.fill()}tx('one place',cx,cy+34,C.mute,'center','13px '+sans)}
-    else{tx(name,W/2,H*.66,C.ink,'center',serif(42));tx(base===10?'in tens':base===12?'in twelves':'in twos',W/2,H*.66+34,C.mute,'center','13px '+sans)}g.restore()});
+  A('baseg',()=>{const base=S.base||lastBase;if(S.base)lastBase=S.base;const N=13,t=reduce?9:tsec,r=Math.min(8,W/46),gap=r*2.25,cg=gap*1.5;
+    const cols=[];if(base===60)cols.push([1,13]);else{let v=1;while(v*base<=N)v*=base;let rem=N;for(;v>=1;v=v/base){const d=Math.floor(rem/v);cols.push([v,d]);rem-=d*v;if(v===1)break}}
+    const widths=cols.map(([v,d])=>Math.max(1,v*d)*gap),tot=widths.reduce((a,b)=>a+b,0)+cg*(cols.length-1);let x=W/2-tot/2;const y0=H*.32,yl=H*.6,yd=H*.75;let ai=0;
+    const rr=(x0,y,w,h,dash)=>{g.save();if(dash)g.setLineDash([3,4]);g.strokeStyle=dash?C.mute:C.ink;g.lineWidth=1.25;g.beginPath();if(g.roundRect)g.roundRect(x0,y,w,h,8);else g.rect(x0,y,w,h);g.stroke();g.restore()};
+    cols.forEach(([v,d],ci)=>{const w=widths[ci],cx=x+w/2,bx=x-gap*.15,bw=w-gap*.7+gap*.0,top=y0-r*2.3,h=r*4;
+      if(d===0){rr(x+gap*.1,top,w-gap*.2,h,true)}
+      else{for(let k=0;k<d;k++){const gx=x+k*v*gap;for(let m=0;m<v;m++){const a=ease((t-.1-ai*.035)/.3);g.save();g.globalAlpha*=a;apple(gx+gap/2+m*gap,y0,r,C.apple,1);g.restore();ai++}
+          if(v>1||d===1)rr(gx+gap*.08,top,v*gap-gap*.16,h,false)}
+        if(d>1&&v===1)rr(x+gap*.04,top-3,w-gap*.08,h+6,false)}
+      const a=ease((t-.9)/.4);g.save();g.globalAlpha*=a;tx(base===60?'ones':''+v,cx,yl,C.mute,'center','12px '+sans);
+      if(base===60){g.fillStyle=C.ink;const cy=yd;g.save();g.translate(cx-22,cy);g.beginPath();g.moveTo(9,-11);g.lineTo(-9,0);g.lineTo(9,11);g.closePath();g.fill();g.restore();
+        for(let k=0;k<3;k++){g.beginPath();g.moveTo(cx-6+k*10,cy-13);g.lineTo(cx+3+k*10,cy-13);g.lineTo(cx-1.5+k*10,cy+13);g.closePath();g.fill()}}
+      else tx(''+d,cx,yd,d===0?C.b:C.ink,'center',serif(36));g.restore();x+=w+cg});
+    const a=ease((t-1.2)/.4);g.save();g.globalAlpha*=a;tx(base===10?'in tens':base===12?'in twelves':base===60?'in sixties: one place':'in twos',W/2,H*.9,C.mute,'center','13px '+sans);g.restore()});
   A('unitstep',()=>{const u=reduce?1:1+.35*Math.sin(tsec*1.3),t=reduce?9:tsec;ln(0,oy,W,oy,C.mute);
     for(let n=0;n<=5;n++){const x=X(n*u);ln(x,oy-5,x,oy+5,C.mute);tx(''+n,x,oy+18,n===3?C.b:C.mute,'center','13px '+sans)}
     ring(X(0),oy,7,C.ink,1.25);ln(X(0),oy-22,X(u),oy-22,C.a,2);tx('1',X(u/2),oy-34,C.a,'center','14px '+sans);dot(X(3*u),oy,5.5,C.b)});
