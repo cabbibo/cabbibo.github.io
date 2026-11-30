@@ -16,7 +16,7 @@
    LAYOUT phone: scale, drawing, beats scrolling under it. wide: beats left, drawing right */
 :root{color-scheme:dark;--bg:#0b0a12;--soft:#15131f;--line:#2a2638;--ink:#ece8f4;--mute:#9a95b2;
   --apple:#ff3b6b;--leaf:#9dff3a;--stem:#8a5a3a;--flesh:#ffe9c4;--seed:#3b2414;
-  --one:#ffe600;--mv:#00e5ff;--neg:#ff2bd6;--zero:#d9d0ff;--eq:#b6ff00;--pow:#ff8a00;--frac:#2ff5c8;--irr:#ff6fe0;--im:#a68bff;--pi:#5b9bff;--ex:#39ff88;--tr:#ffc53d;
+  --one:#ffe600;--mv:#00e5ff;--neg:#ff2bd6;--zero:#d9d0ff;--eq:#b6ff00;--pow:#ff8a00;--exp:#ff6b4a;--frac:#2ff5c8;--irr:#ff6fe0;--im:#a68bff;--pi:#5b9bff;--ex:#39ff88;--tr:#ffc53d;
   --a:var(--mv);--b:var(--one);--pc:var(--ink);
   --disp:Fraunces,Georgia,serif;--txt:'Bricolage Grotesque','Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;--mono:'Space Mono',ui-monospace,SFMono-Regular,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -244,6 +244,10 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 .credits{font:11px/1.5 var(--mono);color:var(--mute);margin-top:40px}
 .credits a{color:inherit}
 @media(prefers-reduced-motion:reduce){.part .sym{transform:none}}
+.end .eq a.hx{display:inline-block;max-width:0;overflow:hidden;vertical-align:baseline;opacity:0;transition:none;color:var(--pow)}
+.end.lit .eq a.hx{animation:hx 2.8s 1.3s both}
+@keyframes hx{0%{max-width:0;opacity:0}25%,70%{max-width:.5em;opacity:1;text-shadow:0 0 18px var(--pow)}100%{max-width:0;opacity:0}}
+@media(prefers-reduced-motion:reduce){.end.lit .eq a.hx{animation:none}}
 </style>
 </head>
 <body>
@@ -267,21 +271,23 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="sym" data-sym="+"><p><b class="sy">+</b> Plus. A step along the line.</p></li>
 <li class="beat" data-s="sym" data-sym="0"><p><b class="sy">0</b> Zero. Nothing, written down.</p></li>
 <li class="beat" data-s="sym" data-sym="="><p><b class="sy">=</b> Equals. The same, in the way that matters.</p></li>
+<li class="beat" data-s="sym" data-sym="×"><p><b class="sy">×</b> Times. A stretch. It hides in the equation, between <i>i</i> and π: <i>e</i><sup><i>i</i> × π</sup>.</p></li>
 <li class="beat" data-s="sym" data-sym="ⁿ"><p><b class="sy m">xⁿ</b> A power: the same move, done <i>n</i> times.</p></li>
 <li class="beat" data-s="sym" data-sym="i"><p><b class="sy m">i</b> <i>i</i>. The square root of −1.</p></li>
 <li class="beat" data-s="sym" data-sym="π"><p><b class="sy">π</b> Pi. Once around a circle.</p></li>
 <li class="beat" data-s="sym" data-sym="e"><p><b class="sy m">e</b> <i>e</i>. Growth feeding on itself.</p></li>
-<li class="beat" data-s="peq" data-all="1"><p>Eight symbols, four thousand years. Here’s the whole journey.</p></li>
+<li class="beat" data-s="peq" data-all="1"><p>Nine symbols, four thousand years. Here’s the whole journey.</p></li>
 </ol></div></section>
 <div class="wrap"><section class="map"><p>Each came from a different problem, in a different century.</p><p>It’ll take a bit of time, but here’s a quick look at our upcoming journey.</p>
-<div class="road" id="road"><div class="rp"><a class="rs" href="#part-one">1</a><ol><li><a href="#ch-one">What’s a number?</a></li><li><a href="#ch-names">A one by any other name</a></li><li><a href="#ch-unit">One of what?</a></li></ol></div><div class="rp"><a class="rs" href="#part-plus">+</a><ol><li><a href="#ch-plus">Moves</a></li><li><a href="#ch-negatives">Taking away</a></li></ol></div><div class="rp"><a class="rs" href="#part-zero">0</a><ol><li><a href="#ch-zero">Nothing</a></li><li><a href="#ch-place">Holding a place</a></li><li><a href="#ch-anchor">The anchor</a></li></ol></div><div class="rp"><a class="rs" href="#part-eq">=</a><ol><li><a href="#ch-equal">Equations</a></li></ol></div><div class="rp"><a class="rs m" href="#part-pow">xⁿ</a><ol><li><a href="#ch-stretch">Stretch and flip</a></li><li><a href="#ch-powers">Powers</a></li><li><a href="#ch-between">Between</a></li><li><a href="#ch-gaps">Gaps within gaps</a></li><li><a href="#ch-squares">Squares land right</a></li></ol></div><div class="rp"><a class="rs m" href="#part-i">i</a><ol><li><a href="#ch-quarter">A quarter turn</a></li><li><a href="#ch-plane">Multiplying in the plane</a></li><li><a href="#ch-ladder">The ladder</a></li></ol></div><div class="rp"><a class="rs" href="#part-pi">π</a><ol><li><a href="#ch-pi">Pi</a></li><li><a href="#ch-beyond">Beyond recipes</a></li><li><a href="#ch-unnamed">Beyond names</a></li></ol></div><div class="rp"><a class="rs m" href="#part-e">e</a><ol><li><a href="#ch-forever">Forever</a></li><li><a href="#ch-growth">Growth turns</a></li><li><a href="#ch-sequency">Sequency and simultaneity</a></li></ol></div></div>
+<div class="road" id="road"><div class="rp"><a class="rs" href="#part-one">1</a><ol><li><a href="#ch-one">What’s a number?</a></li><li><a href="#ch-names">A one by any other name</a></li><li><a href="#ch-unit">One of what?</a></li></ol></div><div class="rp"><a class="rs" href="#part-plus">+</a><ol><li><a href="#ch-plus">Moves</a></li><li><a href="#ch-negatives">Taking away</a></li></ol></div><div class="rp"><a class="rs" href="#part-zero">0</a><ol><li><a href="#ch-zero">Nothing</a></li><li><a href="#ch-place">Holding a place</a></li><li><a href="#ch-anchor">The anchor</a></li></ol></div><div class="rp"><a class="rs" href="#part-eq">=</a><ol><li><a href="#ch-equal">Equations</a></li></ol></div><div class="rp"><a class="rs" href="#part-mul">×</a><ol><li><a href="#ch-stretch">Stretch and flip</a></li><li><a href="#ch-between">Between</a></li></ol></div><div class="rp"><a class="rs m" href="#part-pow">xⁿ</a><ol><li><a href="#ch-powers">Powers</a></li><li><a href="#ch-gaps">Gaps within gaps</a></li><li><a href="#ch-squares">Squares land right</a></li></ol></div><div class="rp"><a class="rs m" href="#part-i">i</a><ol><li><a href="#ch-quarter">A quarter turn</a></li><li><a href="#ch-plane">Multiplying in the plane</a></li><li><a href="#ch-ladder">The ladder</a></li></ol></div><div class="rp"><a class="rs" href="#part-pi">π</a><ol><li><a href="#ch-pi">Pi</a></li><li><a href="#ch-beyond">Beyond recipes</a></li><li><a href="#ch-unnamed">Beyond names</a></li></ol></div><div class="rp"><a class="rs m" href="#part-e">e</a><ol><li><a href="#ch-forever">Forever</a></li><li><a href="#ch-growth">Growth turns</a></li><li><a href="#ch-sequency">Sequency and simultaneity</a></li></ol></div></div>
 </section></div>
 
 <header class="part" id="part-one"><p class="pl">Part one</p><p class="sym">1</p><p class="pv">One: an idea that erases differences, and sets the size of a step.</p></header>
 <section class="ch" data-i="1" id="ch-one"><header class="div"><p class="rn">I.</p><h2>What’s a number?</h2><p class="pv">Five different apples, each counted as one, and why one took so long to count as a number.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
-<li class="beat" data-s="apples1" data-y="-9999" data-d="counting"><span class="yr">counting</span><p>Counting starts with one. One apple.</p></li>
+<li class="beat" data-s="apples1" data-y="-9999" data-d="counting"><span class="yr">counting</span><p>Counting starts with one. One apple.</p>
+<details class="who"><summary><b>The Ishango bone</b> ~20,000 years old</summary><div><p>A bone tool found in 1950 near the Semliki River, in what is now the DR Congo, cut with groups of notches in three columns. It is usually dated to about 20,000 years ago, though volcanic activity nearby makes the dating uncertain.</p><p>Some read the marks as a tally, others as a calendar or a list of primes. Some think they were only for grip. Nobody knows.</p></div></details></li>
 <li class="beat" data-s="appdiff"><p>No two apples are the same. Calling each one “one apple” ignores everything that makes it this apple.</p></li>
 <li class="beat" data-s="moldy"><p class="wt">Wait.</p><p>Is each really one of the same thing? Offer someone a small moldy apple for a big fresh one, and it won’t feel like a fair swap.</p></li>
 <li class="beat" data-s="moldy2"><p>Still, both count as one apple. Counting them both as one is useful, even if it’s a bit of a lie.</p></li>
@@ -295,7 +301,8 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="unit2"><p>So a number meant many. 2 was the first number. One was what numbers were made of, not one of them.</p>
 <details class="who"><summary><b>Chrysippus</b> c. 280–207 BC</summary><div><p>A Stoic philosopher who argued that one is a number too. It took a long time for that to catch on.</p></div></details><details class="who word"><summary><b>arithmos</b></summary><div><p>Euclid’s Greek words were <i>monas</i>, unity, and <i>arithmos</i>, number. <i>Arithmos</i> gave us arithmetic: the art of numbers.</p></div></details></li>
 <li class="beat" data-s="unitnum" data-y="630" data-d="~630"><span class="yr">~630</span><p>Centuries later, Isidore of Seville still wrote that one is the seed of number, but not a number.</p></li>
-<li class="beat" data-s="unitcut"><p>Merchants and scribes calculated with 1 all along. What lagged was the philosophy: was one a number, or only the brick numbers were built from?</p></li>
+<li class="beat" data-s="unitcut"><p>Merchants and scribes calculated with 1 all along. What lagged was the philosophy: was one a number, or only the brick numbers were built from?</p>
+<details class="who aside"><summary><b>Aside</b> tally sticks</summary><div><p>For centuries England’s Exchequer kept its accounts on notched willow sticks, split down the middle so each side held a matching half.</p><p>They fell out of use by 1834. That October the old sticks were burned in the two furnaces under the House of Lords. The furnaces overheated, a chimney caught, and the fire took most of the Palace of Westminster.</p></div></details></li>
 <li class="beat" data-s="unitcut"><p>Measuring forced the question. Surveyors, engineers and merchants cut the unit into tenths and halves. Written 0.5, 1, 1.5, the unit looks like the same kind of thing as its parts.</p></li>
 <li class="beat" data-s="unit1" data-y="1585" data-d="1585"><span class="yr">1585</span><p>The Flemish engineer Simon Stevin said it flatly: the unit is a number. His argument, roughly: a part is made of the same stuff as the whole. Deny it, and you’d deny that a piece of bread is bread.</p>
 <details class="who"><summary><b>Simon Stevin</b> 1548–1620</summary><div><p>He advised on windmills, locks and ports, tutored Prince Maurice of Nassau, and planned how to flood the lowlands in an invading army’s path by opening sluices. The same year he published a 29-page booklet that taught Europe decimal fractions, the 0.5 kind, written for surveyors, wine-gaugers and merchants.</p></div></details></li>
@@ -330,7 +337,8 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="line"><p>Counting gets you so far. Put the apples on a line.</p></li>
-<li class="beat" data-s="add"><p>Adding two is two steps right along the apple line.</p></li>
+<li class="beat" data-s="add"><p>Adding two is two steps right along the apple line.</p>
+<details class="who aside"><summary><b>Aside</b> walking legs</summary><div><p>Egyptian scribes sometimes marked adding with a hieroglyph of two walking legs. A move, drawn as a move.</p></div></details></li>
 <li class="beat mini" data-s="igap"><p class="mh">Places → moves</p></li>
 <li class="beat" data-s="igap"><p>Back to the question from the start: how do you make a line out of points? Naming them can’t do it. There are always more, and always gaps.</p></li>
 <li class="beat" data-s="isweep"><p>So stop thinking of a number as a place. Think of it as a move. A move doesn’t need every point named. It carries you across the line, gaps and all.</p></li>
@@ -430,19 +438,20 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="eqwords"><p>Because equations were sentences. Al-Khwarizmi’s algebra, written in Baghdad in the 800s, uses no symbols at all. A typical problem: “a square and ten roots are equal to thirty-nine units”.</p></li>
 <li class="beat" data-s="eqwords"><p>Symbols arrived one at a time: + and − in print in 1489, then = in 1557, then small raised powers in 1637.</p></li>
 <li class="beat" data-s="balance" data-y="1557" data-d="1557"><span class="yr">1557</span><p>Robert Recorde, writing an algebra textbook, got tired of writing out “is equal to” over and over. He wanted a short mark “to avoide the tediouse repetition”.</p>
-<details class="who"><summary><b>Robert Recorde</b> c. 1512–1558</summary><div><p>A Welsh doctor from Tenby who wrote some of the first maths textbooks in English. He lost a lawsuit brought by the Earl of Pembroke, couldn’t or wouldn’t pay the £1000 in damages, and died in the King’s Bench prison the year after his = appeared.</p></div></details></li>
+<details class="who"><summary><b>Robert Recorde</b> c. 1512–1558</summary><div><p>A Welsh doctor from Tenby who wrote some of the first maths textbooks in English. He lost a lawsuit brought by the Earl of Pembroke, couldn’t or wouldn’t pay the £1000 in damages, and died in the King’s Bench prison the year after his = appeared.</p><p>Before his sign, equality was a word: <i>aequales</i>, <i>faciunt</i>, <i>gleich</i>, sometimes cut to <i>aeq.</i> His = didn’t appear in print again until 1618.</p></div></details></li>
 <li class="beat" data-s="parallel"><p>He chose two parallel lines, the same length, side by side, the same distance apart all the way along. No two things, he said, can be more equal than that.</p><p class="orig"><i>“noe 2 thynges can be moare equalle”</i></p></li>
 <li class="beat" data-s="balance"><p>An equation is a balance: both sides the same amount. Whatever you do to one side, you do to the other.</p></li>
 <li class="beat" data-s="eqpuzzle"><p>And an equation can be a puzzle about moves. “Which move takes 3 to 1?” is written <i>x</i> + 3 = 1.</p></li>
 <li class="beat" data-s="balance"><p><i>e<sup>iπ</sup></i> + 1 = 0 is a claim like that: two very different-looking things are exactly the same.</p></li>
 <li class="beat recap" data-s="balance"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Say two different things are the same, in the way that matters.</li><li>Read an equation as a balance.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class="new"><b>=</b> same</span></div></div></li>
 </ol></div></section>
-<header class="part" id="part-pow"><p class="pl">Part five</p><p class="sym m">xⁿ</p><p class="pv">The same move, done <i>n</i> times, and how to undo it.</p></header>
+<header class="part" id="part-mul"><p class="pl">Part five</p><p class="sym">×</p><p class="pv">A second kind of move: stretching.</p></header>
 <section class="ch" data-i="10" id="ch-stretch"><header class="div"><p class="rn">I.</p><h2>Stretch and flip</h2><p class="pv">A second kind of move, and why two minuses make a plus.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="groups"><p>Now a new kind of move. Not a step, but a stretch.</p></li>
 <li class="beat" data-s="groups"><p>Multiplying is repeated groups. Three bags of two apples: six.</p></li>
+<li class="beat" data-s="egx" data-y="-1550" data-d="~1550 BC"><span class="yr">~1550 BC</span><p>Egyptian scribes multiplied by doubling. For 41 × 59: double 59 again and again, then add the doublings that make 41, which is 32 + 8 + 1. No times tables, only adding.</p></li>
 <li class="beat" data-s="mul3"><p>On the apple line, ×3 sends 2 to 6, and 1 to 3. Everything moves three times as far from zero. Zero stays put.</p></li>
 <li class="beat" data-s="compA"><p>Add 2 to every point. 0 goes to 2, 1 to 3, 2 to 4. Every point moves the same distance.</p></li>
 <li class="beat" data-s="compM"><p>Now multiply every point by 2. 1 goes to 2, 2 to 4, 3 to 6. Far points move further. 0 doesn’t move at all.</p></li>
@@ -456,21 +465,12 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="mtoy"><p>So a multiplication is a stretch, maybe with a flip. Stack a few.</p>
 <div class="ctl"><button data-m="2">×2</button><button data-m="3">×3</button><button data-m="-1">×−1</button><button id="m-reset">reset</button></div>
 <div class="ctl"><output id="o-m">2</output></div></li>
+<li class="beat" data-s="mtoy" data-y="1631" data-d="1631"><span class="yr">1631</span><p>The sign itself: × is usually credited to William Oughtred, who used it in his 1631 algebra book. Leibniz preferred a raised dot, ·, because × looks too much like the letter <i>x</i>.</p></li>
 
 
 <li class="beat recap" data-s="mtoy"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Stretch the line from zero, or flip it round.</li><li>Say why (−5) × (−5) = 25.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class="new"><b>×</b> stretch</span><span class="new"><b>×1</b> do nothing</span><span class="new"><b>×−1</b> flip</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="11" id="ch-powers"><header class="div"><p class="rn">II.</p><h2>Powers</h2><p class="pv">The same move, a set number of times.</p></header>
-<div class="tl"><div class="stage"><canvas></canvas></div>
-<ol class="beats"><div class="prog"></div>
-<li class="beat" data-s="sq3"><p>Multiply a number by itself and you get a square. Sides of 3 hold 9 little squares: 3 × 3 = 9, written 3².</p></li>
-<li class="beat" data-s="sq3"><p>It’s the stretch move, used on itself.</p></li>
-<li class="beat" data-s="sq3m"><p>Squaring a number is doing its move twice. ×3, then ×3 again: ×9. So 3² = 9.</p></li>
-<li class="beat" data-s="pow3"><p>2³ = 2 × 2 × 2: the move done three times. The little number counts how many times.</p></li>
-<li class="beat" data-s="pow3" data-y="1637" data-d="1637"><span class="yr">1637</span><p>The small raised number, as in 2³, comes from Descartes.</p></li>
-<li class="beat" data-s="pow3"><p>So that’s where powers come from: one move, repeated.</p></li>
-</ol></div></section>
-<section class="ch" data-i="12" id="ch-between"><header class="div"><p class="rn">III.</p><h2>Between</h2><p class="pv">The line only stops at whole numbers. What lives in between?</p></header>
+<section class="ch" data-i="11" id="ch-between"><header class="div"><p class="rn">II.</p><h2>Between</h2><p class="pv">The line only stops at whole numbers. What lives in between?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="between"><p class="wt">Wait.</p><p>The apple line only stops at whole numbers. What’s between 0 and 1?</p></li>
@@ -486,9 +486,26 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="third"><p>Some names never finish. ⅓ is 0.333…, with 3s running on forever, for the same point. The number is the point. The symbols are names for it.</p></li>
 <li class="beat" data-s="frac"><p>So that’s where fractions come from. The line now has a stop wherever you can cut.</p></li>
 
-<li class="beat recap" data-s="frac"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Share evenly: half an apple, a third of a day.</li><li>Measure parts of a unit.</li><li>Solve 2<i>x</i> = 1.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class="new"><b>ⁿ</b> n times</span><span class="new"><b>×½</b> cut</span></div></div></li>
+<li class="beat recap" data-s="frac"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Share evenly: half an apple, a third of a day.</li><li>Measure parts of a unit.</li><li>Solve 2<i>x</i> = 1.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class="new"><b>×½</b> cut</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="13" id="ch-gaps"><header class="div"><p class="rn">IV.</p><h2>Gaps within gaps</h2><p class="pv">Fractions seem to fill the line. They don’t quite.</p></header>
+<header class="part" id="part-pow"><p class="pl">Part six</p><p class="sym m">xⁿ</p><p class="pv">The same move, done <i>n</i> times, and how to undo it.</p></header>
+<section class="ch" data-i="12" id="ch-powers"><header class="div"><p class="rn">I.</p><h2>Powers</h2><p class="pv">The same move, a set number of times.</p></header>
+<div class="tl"><div class="stage"><canvas></canvas></div>
+<ol class="beats"><div class="prog"></div>
+<li class="beat" data-s="sq3"><p>Multiply a number by itself and you get a square. Sides of 3 hold 9 little squares: 3 × 3 = 9, written 3².</p></li>
+<li class="beat" data-s="sq3"><p>It’s the stretch move, used on itself.</p></li>
+<li class="beat" data-s="sq3m"><p>Squaring a number is doing its move twice. ×3, then ×3 again: ×9. So 3² = 9.</p></li>
+<li class="beat" data-s="pow3"><p>2³ = 2 × 2 × 2: the move done three times. The little number counts how many times.</p>
+<details class="who"><summary><b>Archimedes’ <i>Sand Reckoner</i></b></summary><div><p>Greek number words ran out at a myriad, 10,000. Archimedes stacked myriads of myriads into “orders” and “periods”, and told King Gelon that no more than 10⁶³ grains of sand would fill the universe. Powers of ten, long before anyone wrote them that way.</p></div></details></li>
+<li class="beat" data-s="chess"><p>An old story: the inventor of chess asks for one grain of wheat on the first square, two on the second, four on the third, doubling to the 64th.</p></li>
+<li class="beat" data-s="chess"><p>That’s 2⁶⁴ − 1 grains: 18,446,744,073,709,551,615. More than 1,400 times the world’s yearly wheat harvest.</p>
+<details class="who aside"><summary><b>Aside</b> only a story</summary><div><p>Its first known telling is from 1256, by the historian Ibn Khallikan. The versions disagree, even on whether the inventor is rewarded or executed. A legend, not history.</p></div></details></li>
+<li class="beat" data-s="pow3" data-y="1637" data-d="1637"><span class="yr">1637</span><p>The small raised number, as in 2³, comes from Descartes.</p>
+<details class="who"><summary><b>René Descartes</b> 1596–1650</summary><div><p>Before him, powers were words. François Viète wrote “<i>A cubus</i> + <i>B plano in A</i>, <i>æquetur C solido</i>”. Today that’s A³ + BA = C.</p><p>In <i>La Géométrie</i>, an appendix to his <i>Discourse on Method</i> (1637), Descartes wrote powers as a small raised number: x³, x⁴. Squares he still wrote the old way, as a doubled letter: aa, not a². He also started the habit of x, y, z for unknowns and a, b, c for knowns.</p><p>The same <i>Discourse</i> is where “I think, therefore I am” first appears, in French: <i>Je pense, donc je suis</i>. He liked to work in bed, often until midday.</p><p>He went to Stockholm to teach Queen Christina, who wanted her lessons at 5 a.m. in a cold castle. He died there in February 1650, of pneumonia by the usual account. One historian argues he was poisoned with arsenic; most doubt it.</p></div></details></li>
+<li class="beat" data-s="pow3"><p>So that’s where powers come from: one move, repeated.</p></li>
+<li class="beat recap" data-s="pow3"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Write the same multiplication, done many times, in one small number.</li><li>Name very large numbers quickly.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class="new"><b>ⁿ</b> n times</span></div></div></li>
+</ol></div></section>
+<section class="ch" data-i="13" id="ch-gaps"><header class="div"><p class="rn">II.</p><h2>Gaps within gaps</h2><p class="pv">Fractions seem to fill the line. They don’t quite.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="frac"><p>Fractions seem to fill everything. Surely that’s every number.</p></li>
@@ -512,9 +529,9 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="promise"><p>√2 is also a promise: 1, 1.4, 1.41, 1.414, … a process that never ends, but points at exactly one spot.</p></li>
 <li class="beat" data-s="promise"><p>You can’t name it in finitely many digits, but you can promise where it is. That’s one answer to the question from the start.</p></li>
 
-<li class="beat recap" data-s="filled"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Measure any diagonal, any length you can draw.</li><li>Solve <i>x</i>² = 2.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>ⁿ</b> n times</span><span class=""><b>×½</b> cut</span><span class="new"><b>√</b> fill</span></div></div></li>
+<li class="beat recap" data-s="filled"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Measure any diagonal, any length you can draw.</li><li>Solve <i>x</i>² = 2.</li></ul><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>×½</b> cut</span><span class=""><b>ⁿ</b> n times</span><span class="new"><b>√</b> fill</span></div></div></li>
 </ol></div></section>
-<section class="ch" data-i="14" id="ch-squares"><header class="div"><p class="rn">V.</p><h2>Squares land right</h2><p class="pv">Every number times itself lands on the positive side. What could land on −1?</p></header>
+<section class="ch" data-i="14" id="ch-squares"><header class="div"><p class="rn">III.</p><h2>Squares land right</h2><p class="pv">Every number times itself lands on the positive side. What could land on −1?</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
 <li class="beat" data-s="sqhalf"><p>½ × ½ = ¼. Shrink, then shrink again.</p></li>
@@ -524,7 +541,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="sqland"><p class="wt">Wait.</p><p>What move, done twice, lands on −1?</p></li>
 <li class="beat" data-s="ask"><p>Nothing on the line. Plus times plus is plus, minus times minus is plus. It’s impossible.</p></li>
 </ol></div></section>
-<header class="part" id="part-i"><p class="pl">Part six</p><p class="sym m">i</p><p class="pv">A new problem of getting around: what, done twice, lands on −1?</p></header>
+<header class="part" id="part-i"><p class="pl">Part seven</p><p class="sym m">i</p><p class="pv">A new problem of getting around: what, done twice, lands on −1?</p></header>
 <section class="ch" data-i="15" id="ch-quarter"><header class="div"><p class="rn">I.</p><h2>A quarter turn</h2><p class="pv">Half of a half turn.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
@@ -587,7 +604,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 
 <li class="beat recap" data-s="roots"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Solve every polynomial equation. No impossible ones are left.</li></ul><p class="rk">This opened</p><p>Numbers in the plane, which engineers use for alternating current and radio, audio filters and shaders, and which quantum physics is written in.</p><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>ⁿ</b> n times</span><span class=""><b>×½</b> cut</span><span class=""><b>√</b> fill</span><span class=""><b>×i</b> turn</span><span class="new"><b>✓</b> complete</span></div></div></li>
 </ol></div></section>
-<header class="part" id="part-pi"><p class="pl">Part seven</p><p class="sym">π</p><p class="pv">Points on the line we can barely name. And most we never can.</p></header>
+<header class="part" id="part-pi"><p class="pl">Part eight</p><p class="sym">π</p><p class="pv">Points on the line we can barely name. And most we never can.</p></header>
 <section class="ch" data-i="18" id="ch-pi"><header class="div"><p class="rn">I.</p><h2>Pi</h2><p class="pv">Once around a circle, and a problem two thousand years old.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
@@ -619,7 +636,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 <li class="beat" data-s="dartzoom"><p>No name will ever reach them. A move or a promise still can.</p></li>
 <li class="beat recap" data-s="dartzoom"><div class="rc"><p class="rk">Now we can</p><ul class="can"><li>Name numbers that no polynomial can reach.</li><li>Close the two-thousand-year question of squaring the circle.</li><li>Say where a dart thrown at the line almost surely lands.</li><li>Prove that most of the line can never be named.</li></ul><p class="rk">This opened</p><p>The study of transcendental numbers, and through Cantor, the idea that some infinities are bigger than others.</p><div class="kit"><span class=""><b>+1</b> count</span><span class=""><b>+</b> step</span><span class=""><b>−</b> step back</span><span class=""><b>+0</b> nothing</span><span class=""><b>=</b> same</span><span class=""><b>×</b> stretch</span><span class=""><b>×1</b> do nothing</span><span class=""><b>×−1</b> flip</span><span class=""><b>ⁿ</b> n times</span><span class=""><b>×½</b> cut</span><span class=""><b>√</b> fill</span><span class=""><b>×i</b> turn</span><span class=""><b>✓</b> complete</span><span class="new"><b>π</b> beyond roots</span></div></div></li>
 </ol></div></section>
-<header class="part" id="part-e"><p class="pl">Part eight</p><p class="sym m">e</p><p class="pv">Growth that never stops, and the turn that ties everything together.</p></header>
+<header class="part" id="part-e"><p class="pl">Part nine</p><p class="sym m">e</p><p class="pv">Growth that never stops, and the turn that ties everything together.</p></header>
 <section class="ch" data-i="21" id="ch-forever"><header class="div"><p class="rn">I.</p><h2>Forever</h2><p class="pv">Recipes that never end, and what they make.</p></header>
 <div class="tl"><div class="stage"><canvas></canvas></div>
 <ol class="beats"><div class="prog"></div>
@@ -683,7 +700,7 @@ input[type=range]::-moz-range-thumb{border-color:var(--pc)}
 
 <div class="wrap">
 <footer class="end" id="end">
-  <div class="eq" aria-label="e to the i pi plus one equals zero"><a href="#part-e" style="transition-delay:2.3s"><span class="m">e</span></a><sup title="a power"><a href="#part-i" style="transition-delay:1.7s"><span class="m">i</span></a><a href="#part-pi" style="transition-delay:2s">π</a></sup> <a href="#part-plus" style="transition-delay:.4s">+</a> <a href="#part-one" style="transition-delay:.1s">1</a> <a href="#part-eq" style="transition-delay:1s">=</a> <a href="#part-zero" style="transition-delay:.7s">0</a></div>
+  <div class="eq" aria-label="e to the i pi plus one equals zero"><a href="#part-e" style="transition-delay:2.3s"><span class="m">e</span></a><sup title="a power"><a href="#part-i" style="transition-delay:1.7s"><span class="m">i</span></a><a href="#part-mul" class="hx" aria-hidden="true" tabindex="-1">·</a><a href="#part-pi" style="transition-delay:2s">π</a></sup> <a href="#part-plus" style="transition-delay:.4s">+</a> <a href="#part-one" style="transition-delay:.1s">1</a> <a href="#part-eq" style="transition-delay:1s">=</a> <a href="#part-zero" style="transition-delay:.7s">0</a></div>
   <div class="merge" id="merge" aria-hidden="true"><span class="m1" style="left:0"><i>e</i><sup><i>i</i>π</sup></span><span class="m2" style="left:0">−1</span><span class="m3" style="left:120px">+1</span><span class="m4" style="left:64px">0</span></div>
   <p>Add 1, and you are back at nothing.</p>
   <p>Written in numbers where no equation like it is impossible.</p>
@@ -699,8 +716,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=id=>document.getElementById(id);
 const C={};let themeV=0;
 /* one colour per idea: the same in the drawing and in the prose */
-const CK=['one','mv','neg','zero','eq','pow','frac','irr','im','pi','ex','tr'];
-const PAL={0:['mv','zero'],1:['one','one'],2:['one','one'],3:['one','one'],4:['mv','one'],5:['mv','neg'],6:['mv','zero'],7:['mv','zero'],8:['mv','zero'],9:['mv','eq'],10:['pow','pow'],11:['pow','pow'],12:['mv','frac'],13:['mv','irr'],14:['pow','irr'],15:['mv','im'],16:['mv','im'],17:['mv','im'],18:['pi','pi'],19:['mv','tr'],20:['mv','tr'],21:['ex','ex'],22:['ex','ex'],23:['im','ex']};
+const CK=['one','mv','neg','zero','eq','pow','exp','frac','irr','im','pi','ex','tr'];
+const PAL={0:['mv','zero'],1:['one','one'],2:['one','one'],3:['one','one'],4:['mv','one'],5:['mv','neg'],6:['mv','zero'],7:['mv','zero'],8:['mv','zero'],9:['mv','eq'],10:['pow','pow'],11:['pow','frac'],12:['pow','exp'],13:['mv','irr'],14:['pow','irr'],15:['mv','im'],16:['mv','im'],17:['mv','im'],18:['pi','pi'],19:['mv','tr'],20:['mv','tr'],21:['ex','ex'],22:['ex','ex'],23:['im','ex']};
 let curPal=0;const setPal=i=>{curPal=i;const p=PAL[i]||PAL[0];C.a=C[p[0]];C.b=C[p[1]];C.pc=C.b};
 const SEM=new Map();
 function semKey(t){if(SEM.has(t))return SEM.get(t);let k=null;
@@ -709,23 +726,23 @@ function semKey(t){if(SEM.has(t))return SEM.get(t);let k=null;
   else if(/^×/.test(t))k=/^×−/.test(t)?'neg':/^×[½⅓¼]/.test(t)?'frac':'pow';
   else if(/^\+/.test(t))k='mv';else if(/^−(\d|$)/.test(t)||t==='−')k='neg';
   else if(/^[½⅓¼⅔¾⅕⅙⅛]$/.test(t)||/^\d+\/\d+$/.test(t))k='frac';
-  else if(t==='0')k='zero';else if(t==='1')k='one';else if(t==='='||t==='≠')k='eq';else if(t==='ⁿ'||t==='xⁿ')k='pow';
+  else if(t==='0')k='zero';else if(t==='1')k='one';else if(t==='='||t==='≠')k='eq';else if(t==='ⁿ'||t==='xⁿ'||/^\d+[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(t))k='exp';
   SEM.set(t,k);return k}
 const readC=()=>{const s=getComputedStyle(root);for(const k of['bg','ink','mute','line','apple','leaf','stem','flesh','seed',...CK])C[k]=s.getPropertyValue('--'+k).trim();setPal(curPal);themeV++};
 readC();
 /* ---------- colour language in the prose ---------- */
-const PIDK={'part-one':'one','part-plus':'mv','part-zero':'zero','part-eq':'eq','part-pow':'pow','part-i':'im','part-pi':'pi','part-e':'ex'};
-const SYK={'1':'one','+':'mv','0':'zero','=':'eq','ⁿ':'pow','xⁿ':'pow','i':'im','π':'pi','e':'ex'};
+const PIDK={'part-one':'one','part-plus':'mv','part-zero':'zero','part-eq':'eq','part-mul':'pow','part-pow':'exp','part-i':'im','part-pi':'pi','part-e':'ex'};
+const SYK={'1':'one','+':'mv','0':'zero','=':'eq','×':'pow','ⁿ':'exp','xⁿ':'exp','i':'im','π':'pi','e':'ex'};
 try{
   let pk='zero';const prol=document.getElementById('prologue');if(prol)prol.style.setProperty('--pc','var(--zero)');
   document.querySelectorAll('header.part,section.ch').forEach(el=>{if(el.classList.contains('part'))pk=PIDK[el.id]||pk;if(el.id!=='prologue')el.style.setProperty('--pc','var(--'+pk+')')});
   const kv=k=>'var(--'+k+')';
   document.querySelectorAll('.beat[data-sym] .sy').forEach(b=>{const k=SYK[b.closest('.beat').dataset.sym];if(k)b.style.setProperty('--kc',kv(k))});
   document.querySelectorAll('.rs,.end .eq a').forEach(a=>{const k=PIDK[(a.getAttribute('href')||'').slice(1)];if(k)a.style.setProperty('--kc',kv(k))});
-  const KITK={'+0':'zero','+1':'one','+':'mv','=':'eq','eⁱᶿ':'ex','×1':'one','×':'pow','×i':'im','×½':'frac','×−1':'neg','π':'pi','…':'ex','ⁿ':'pow','−':'neg','√':'irr','✓':'im'};
+  const KITK={'+0':'zero','+1':'one','+':'mv','=':'eq','eⁱᶿ':'ex','×1':'one','×':'pow','×i':'im','×½':'frac','×−1':'neg','π':'pi','…':'ex','ⁿ':'exp','−':'neg','√':'irr','✓':'im'};
   document.querySelectorAll('.kit span').forEach(sp=>{const b=sp.querySelector('b'),k=b&&KITK[b.textContent.trim()];if(k)sp.style.setProperty('--kc',kv(k))});
-  let TOK;try{TOK=new RegExp('(√−1|√\\d+|π|[½⅓¼⅔¾⅕⅙⅛]|×\\s?−?\\d*[½⅓¼]?|\\+\\d*|−\\d*(?:\\.\\d+)?|=|xⁿ|(?<![\\d.,:°/])\\b[01]\\b(?![\\d.,:°/]))','g')}catch(e){TOK=/(√−1|√\d+|π|[½⅓¼⅔¾⅕⅙⅛]|×\s?−?\d*[½⅓¼]?|\+\d*|−\d*(?:\.\d+)?|=|xⁿ)/g}
-  const kOf=m=>m==='√−1'?'im':m[0]==='√'?'irr':m==='π'?'pi':/^[½⅓¼⅔¾⅕⅙⅛]$/.test(m)?'frac':m[0]==='×'?(/−/.test(m)?'neg':/[½⅓¼]/.test(m)?'frac':'pow'):m[0]==='+'?'mv':m[0]==='−'?'neg':m==='='?'eq':m==='xⁿ'?'pow':m==='0'?'zero':'one';
+  let TOK;try{TOK=new RegExp('(√−1|√\\d+|π|[½⅓¼⅔¾⅕⅙⅛]|×−?\\d*[½⅓¼]?|\\+\\d*|−\\d*(?:\\.\\d+)?|=|xⁿ|(?<![\\d.,:°/])\\b[01]\\b(?![\\d.,:°/]))','g')}catch(e){TOK=/(√−1|√\d+|π|[½⅓¼⅔¾⅕⅙⅛]|×−?\d*[½⅓¼]?|\+\d*|−\d*(?:\.\d+)?|=|xⁿ)/g}
+  const kOf=m=>m==='√−1'?'im':m[0]==='√'?'irr':m==='π'?'pi':/^[½⅓¼⅔¾⅕⅙⅛]$/.test(m)?'frac':m[0]==='×'?(/−/.test(m)?'neg':/[½⅓¼]/.test(m)?'frac':'pow'):m[0]==='+'?'mv':m[0]==='−'?'neg':m==='='?'eq':m==='xⁿ'?'exp':m==='0'?'zero':'one';
   const hosts=document.querySelectorAll('.beat>p:not(.wt),.rc p:not(.rk),.rc li,.map p,.end p,.part .pv,.div .pv,.peq');
   hosts.forEach(h=>{h.querySelectorAll('i').forEach(it=>{const t=it.textContent.trim();if(t==='e'||t==='i'){it.classList.add('k','k-'+(t==='e'?'ex':'im'))}});
     const tw=document.createTreeWalker(h,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.yr,.sy,.k,details,button,label,output,a')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -770,6 +787,8 @@ const STAGES={
   sub:{cam:[.6,.25,3.4,1.3],on:['axis','neg','hop'],hop:[2,-1,3]},
   negs:{cam:[0,.1,4.4,1.4],on:['axis','neg']},
   groups:{cam:[3,.6,3.6,1.5],on:['axis','groups']},
+  egx:{cam:[0,0,3,1.2],on:['egx']},
+  chess:{cam:[0,0,3,1.2],on:['chess']},
   mul3:{cam:[3,.35,3.8,1.3],on:['axis','mul3']},
   debt:{cam:[-3,.4,4,1.3],on:['axis','neg','mhop'],mh:{p:[0,-2,-4,-6],l:['−2','−2','−2'],m:'×3',r:'−6'}},
   flip:{cam:[0,.9,3.2,2.3],on:['axis','neg','flip']},
@@ -1042,6 +1061,7 @@ void main(){vec2 a=vec2(res.x/res.y,1.),q=(uv-vec2(.3,.5))*a;float r=length(q),a
   else if(mode<5.5){float w=an*4./6.2832+r*2.2-t*.25;v=pow(.5+.5*sin(w*6.2832),5.)*exp(-r*1.4)*1.2;}
   else if(mode<6.5){float R=.34,o=t*.6;vec2 c=vec2(cos(o),sin(o))*R;float d=length(q-c),ring=exp(-pow((r-R)*50.,2.));float da=mod(o-an,6.2832);v=exp(-d*12.)*1.5+ring*(.12+.9*exp(-da*1.2));m=1.;}
   else if(mode<7.5){float k=.28,w=an-log(r+.001)/k+t*.5;v=pow(.5+.5*sin(w),10.)*exp(-r*1.5)*1.4*smoothstep(0.,.08,r);}
+  else if(mode<8.5){float b=max(abs(q.x),abs(q.y));v=pow(.5+.5*sin(log(b+.02)*7.-t*.9),8.)*exp(-b*1.3)*1.2;}
   else{vec2 d=(uv-pt)*a;float e=length(d);v=amt*(exp(-e*e*90.)*1.4+exp(-e*7.)*.35);v+=gr*(h3(vec3(floor(uv*res*.5),floor(t*12.)))-.5)*.5;m=1.;}
   float vig=smoothstep(1.25,.2,length((uv-.5)*vec2(1.,1.2)));
   vec3 c=bg+col*max(v*m,0.)*.55*vig+col*f*f*.05;gl_FragColor=vec4(c,1.);}`);
@@ -1083,10 +1103,10 @@ void main(){vec2 a=vec2(res.x/res.y,1.),q=(uv-vec2(.3,.5))*a;float r=length(q),a
   /* glow fields */
   gl.useProgram(fieldP);const fp=gl.getAttribLocation(fieldP,'p');
   const FU={};for(const n of['res','pt','t','mode','amt','gr','col','bg'])FU[n]=U(fieldP,n);
-  const MODE={one:0,mv:1,zero:2,eq:3,pow:4,im:5,pi:6,ex:7};
+  const MODE={one:0,mv:1,zero:2,eq:3,pow:4,im:5,pi:6,ex:7,exp:8};
   const add=(parent,mode,key,before)=>{const c=document.createElement('canvas');c.className='fx';c.setAttribute('aria-hidden','true');c.setAttribute('data-uncommentable','');before?parent.insertBefore(c,before):parent.prepend(c);const o={c,g:c.getContext('2d'),mode,key,vis:false,done:false};FX.targets.push(o);return o};
   document.querySelectorAll('header.part').forEach(p=>{const k=PIDK[p.id];if(k)add(p,MODE[k],k)});
-  const pst=CVS[0]&&CVS[0].parentNode;if(pst){const o=add(pst,8,'zero',pst.firstChild);o.pro=true;o.c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'}
+  const pst=CVS[0]&&CVS[0].parentNode;if(pst){const o=add(pst,9,'zero',pst.firstChild);o.pro=true;o.c.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none'}
   const io=new IntersectionObserver(es=>es.forEach(e=>{const o=FX.targets.find(o=>o.c===e.target||o.c.parentNode===e.target);if(o){o.vis=e.isIntersecting;o.done=false}}),{rootMargin:'80px'});
   FX.targets.forEach(o=>io.observe(o.pro?o.c.parentNode:o.c.parentNode));
   const t0=performance.now();let lastT=0;const bgc=v3(C.bg);
@@ -1318,6 +1338,18 @@ function draw(time,dt){
     dot(X(0),oy,6,C.zero);tx('0',X(0),oy+20,C.ink,'center','14px '+sans);
     const e=ease((t-1.8)/.9),y=oy-28;if(e>0){ln(X(0),y,X(2*e),y,C.a,2);if(e>.9)arrowHead(X(2),y,1,0,C.a);tx('+2',(X(0)+X(2))/2,y-14,C.a,'center','15px '+sans)}
     const d=ease((t-2.6)/.4);if(d>0){g.save();g.globalAlpha*=d;dot(X(2),oy,6,C.b);tx('2',X(2),oy+20,C.b,'center','14px '+sans);g.restore()}});
+  A('egx',()=>{const t=reduce?9:tsec,R=[[1,59],[2,118],[4,236],[8,472],[16,944],[32,1888]],pk=[1,8,32],top=H*.1,rh=Math.min(30,H*.6/7),fs=Math.round(Math.min(17,rh*.62)),xl=W/2-46,xr=W/2+46;
+    tx('41 × 59',W/2,top,C.ink,'center',serif(Math.round(fs*1.3)));
+    R.forEach(([a,b],i)=>{const al=ease((t-.4-i*.35)/.3);if(al<=0)return;const y=top+rh*(i+1.4),on=pk.includes(a)&&t>3,dim=t>3&&!on?.3:1;g.save();g.globalAlpha*=al*dim;
+      tx(''+a,xl,y,on?C.pow:C.mute,'right',fs+'px '+sans);tx(''+b,xr,y,on?C.pow:C.ink,'right',fs+'px '+sans);if(i>0&&t<3){g.globalAlpha*=.5;tx('×2',xr+14,y-rh/2,C.pow,'left','11px '+sans)}
+      if(on){dot(xl-60,y,3,C.pow)}g.restore()});
+    const e=ease((t-3.6)/.5);if(e>0){const y=top+rh*7.6;g.save();g.globalAlpha*=e;ln(xl-50,y-rh*.6,xr+10,y-rh*.6,C.line);tx('41',xl,y,C.pow,'right',fs+'px '+sans);tx('2419',xr,y,C.b,'right','600 '+fs+'px '+sans);g.restore()}});
+  A('chess',()=>{const T=reduce?99:tsec,n=Math.min(64,Math.floor(T*7)),m=Math.min(W*.72,H*.66),c=m/8,x0=W/2-m/2,y0=H*.5-m/2+8;g.save();g.globalAlpha*=.9;
+    for(let k=0;k<64;k++){const r=Math.floor(k/8),q=r%2?7-k%8:k%8,x=x0+q*c,y=y0+(7-r)*c;g.fillStyle=(r+q)%2?'#1c1928':'#141220';g.fillRect(x,y,c,c);
+      if(k<n){g.save();g.globalAlpha*=.12+.88*(k/63);g.fillStyle=C.b;g.fillRect(x+1,y+1,c-2,c-2);g.restore()}}g.restore();
+    const sup=v=>(''+v).replace(/\d/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);
+    if(n>0&&n<64)tx('square '+n+': 2'+sup(n-1)+' grains',W/2,y0-16,C.ink,'center','14px '+sans);
+    if(n>=64)tx('2⁶⁴ − 1 grains in all',W/2,y0-16,C.b,'center','600 15px '+sans)});
   A('rel',()=>{const c=reduce?0:tsec/2.6,k=Math.floor(c)%2,f=c-Math.floor(c),m=ease(Math.min(1,f/.4)),a0=k?1:5,a1=k?5:1,a=a0+(a1-a0)*m,b=a-3,y=oy-28;
     dot(X(a),oy,5,C.ink);dot(X(b),oy,5,C.b);ln(X(a),y,X(b)+6,y,C.neg,2);arrowHead(X(b),y,-1,0,C.neg);tx('−3',(X(a)+X(b))/2,y-14,C.a,'center','15px '+sans)});
   A('eqwords',()=>{const t=reduce?99:tsec,L=['a square and ten roots','are equal to','thirty-nine units'];
@@ -1608,7 +1640,7 @@ const vis=new Set();const iotl=new IntersectionObserver(es=>{const was=running;e
 
 /* ---------- beats and scroll ---------- */
 const beats=[...document.querySelectorAll('.beat')],SECS=[...document.querySelectorAll('section.ch')],PROGS=SECS.map(x=>x.querySelector('.prog')),OLS=SECS.map(x=>x.querySelector('.beats'));
-beats.forEach(b=>{const sc=b.closest('section.ch');b._ch=+sc.dataset.i;b._pro=!!sc.dataset.pro;let p=sc.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('part')))p=p.previousElementSibling;b._part=p?{'part-eq':'=','part-one':'1','part-plus':'+','part-zero':'0','part-pow':'ⁿ','part-i':'i','part-pi':'π','part-e':'e'}[p.id]:''});const firstOf=SECS.map((x,i)=>beats.find(b=>b._ch===i)),lastOf=SECS.map((x,i)=>[...beats].reverse().find(b=>b._ch===i));
+beats.forEach(b=>{const sc=b.closest('section.ch');b._ch=+sc.dataset.i;b._pro=!!sc.dataset.pro;let p=sc.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('part')))p=p.previousElementSibling;b._part=p?{'part-eq':'=','part-one':'1','part-plus':'+','part-zero':'0','part-mul':'×','part-pow':'ⁿ','part-i':'i','part-pi':'π','part-e':'e'}[p.id]:''});const firstOf=SECS.map((x,i)=>beats.find(b=>b._ch===i)),lastOf=SECS.map((x,i)=>[...beats].reverse().find(b=>b._ch===i));
 let curYear=-9999,lastY=-9999;beats.forEach(b=>{if(b.dataset.y)lastY=+b.dataset.y;b._y=lastY});
 let active=null,sq=0,maxB=-1;const LMon=new Map(),barIdx=beats.findIndex(b=>b.dataset.bar);
 function onScroll(){sq=0;const vh=innerHeight,wide=innerWidth>=900,line=wide?vh*.55:vh*.68;let cur=beats[0];
@@ -1646,7 +1678,7 @@ function follow(b,line){ovs.part=b._part;ovs.focus='';const bi=beats.indexOf(b);
   if(P&&ovs.lastP!==P){if(ovs.lastP&&Math.abs(P.y-ovs.lastP.y)>600&&!reduce)ovs.pullUntil=performance.now()+420;ovs.lastP=P}
   ovs.tw0=Math.max(FULL[0],c-w/2);ovs.tw1=Math.min(FULL[1],c+w/2);if(ovs.tw1-ovs.tw0<90){ovs.tw0=ovs.tw1-90}
   ovs.ty=P?P.y:c;ovs.lab=P?P.d:'';curYear=ovs.ty;if(!ovs.q)ovs.q=requestAnimationFrame(ovTick)}
-const SYMWIN={'=':[1380,1740],'1':[-2060,500],'+':[1300,1680],'0':[380,880],'ⁿ':[1460,1820],'i':[1380,1760],'π':[1520,1880],'e':[1560,1900]},SYMDATE={'=':1557,'1':-2000,'+':1489,'0':628,'ⁿ':1637,'i':1572,'π':1706,'e':1731};
+const SYMWIN={'=':[1380,1740],'1':[-2060,500],'+':[1300,1680],'0':[380,880],'×':[1450,1810],'ⁿ':[1460,1820],'i':[1380,1760],'π':[1520,1880],'e':[1560,1900]},SYMDATE={'=':1557,'1':-2000,'+':1489,'0':628,'×':1631,'ⁿ':1637,'i':1572,'π':1706,'e':1731};
 function setOv(b){ovs.part=b._pro?'':b._part;clearTimeout(ovs.pb);let w=winOf(b._ch),ty=b._y<=-5000?w[0]:b._y,lab=b._pro?'':b._y<=-5000?'counting':(nodes.find(n=>n.y===b._y)||{}).d||'';
   const sy=b.dataset.sym;ovs.focus='';
   if(sy){w=SYMWIN[sy];ty=SYMDATE[sy];lab=sy==='1'?'counting':fmtY(ty);ovs.focus=sy}else if(b.dataset.all){w=FULL;ty=ovs.y;lab=''}
@@ -1690,7 +1722,7 @@ function drawOv(){if(!OW)return;const{w0,w1}=ovs,y=22,ym=50,now=performance.now(
       og.font=(sy==='i'||sy==='e'?'italic ':'')+(hi?'700 17px':'600 14px')+' Fraunces,Georgia,serif';if(hi){og.shadowColor=col;og.shadowBlur=8}og.textAlign='center';og.textBaseline='middle';og.fillText(sy,x,y+15+dy*.5);og.shadowBlur=0;
       if(ovs.focus===sy){const a=clamp((now-t)/250,0,1)*clamp(1-(now-t-2200)/500,0,1);if(a>0){const yl=sy==='1'?'counting':fmtY(yr);og.font='italic 18px Fraunces,Georgia,serif';const tw=og.measureText(yl).width;
         const lx=clamp(x+10,OL,OW-ORm-tw);og.save();og.globalAlpha=a;og.fillStyle=C.bg;og.fillRect(lx-3,0,tw+6,17);og.fillStyle=C.b;og.textAlign='left';og.fillText(yl,lx,9);og.restore()}}}}}
-const LMK=[['=',1557],['1',FULL[0]],['+',1489],['0',628],['ⁿ',1637],['i',1572],['π',1706],['e',1731]];
+const LMK=[['=',1557],['1',FULL[0]],['+',1489],['0',628],['×',1631],['ⁿ',1637],['i',1572],['π',1706],['e',1731]];
 const roov=new ResizeObserver(sizeOv);roov.observe(ov);
 const jumpTo=(el,frac)=>{const top=el.getBoundingClientRect().top+scrollY-frac;scrollTo({top,behavior:reduce?'auto':'smooth'})};
 ov.addEventListener('click',e=>{const r=ov.getBoundingClientRect(),x=e.clientX-r.left;let best=null,bd=1e9;for(const n of nodes){if(n.y<ovs.w0||n.y>ovs.w1)continue;const d=Math.abs(xIn(n.y,ovs.w0,ovs.w1)-x);if(d<bd){bd=d;best=n}}
@@ -1700,14 +1732,14 @@ document.querySelectorAll('.road a,.end .eq a').forEach(a=>a.addEventListener('c
 
 /* ---------- location label, progress rail, navigation ---------- */
 const locEl=$('loc'),locS=locEl.querySelector('.ls'),locC=locEl.querySelector('.lc'),railEl=$('rail'),railFill=railEl.querySelector('.fill'),navEl=$('nav'),navList=navEl.querySelector('.nl');
-const PSYM={'part-eq':'=','part-one':'1','part-plus':'+','part-zero':'0','part-pow':'xⁿ','part-i':'i','part-pi':'π','part-e':'e'};
+const PSYM={'part-eq':'=','part-one':'1','part-plus':'+','part-zero':'0','part-mul':'×','part-pow':'xⁿ','part-i':'i','part-pi':'π','part-e':'e'};
 beats.forEach(b=>{const sc=b.closest('section.ch'),h=sc.querySelector('.div h2'),rn=sc.querySelector('.div .rn');b._cid=sc.id;b._ct=h?(rn?rn.textContent+' ':'')+h.textContent:'';let p=sc.previousElementSibling;while(p&&!(p.classList&&p.classList.contains('part')))p=p.previousElementSibling;b._pid=p?p.id:''});
 let locKey='';
 function setLoc(b){const key=b._pid+'|'+b._cid;if(key===locKey)return;locKey=key;const go=()=>{const sy=PSYM[b._pid]||'';locS.textContent=sy;locS.className='ls'+(sy==='i'||sy==='e'||sy==='xⁿ'?' m':'');locC.textContent=b._ct;locEl.setAttribute('aria-label','Sections. Now: '+sy+' '+b._ct);locEl.classList.remove('fade')};
   if(reduce)go();else{locEl.classList.add('fade');setTimeout(go,150)}}
 const roadSrc=$('road');navList.innerHTML=roadSrc?roadSrc.outerHTML.replace('id="road"',''):'';
 {const lg=document.createElement('div');lg.className='lg';lg.setAttribute('aria-label','Colour key');
-  for(const[k,sy,w]of[['one','1','one'],['mv','+','move'],['neg','−','back'],['zero','0','anchor'],['eq','=','same'],['pow','×','stretch'],['frac','½','between'],['irr','√2','gaps'],['im','i','turn'],['pi','π','circle'],['ex','e','growth'],['tr','?','beyond roots']]){const sp=document.createElement('span');sp.style.setProperty('--kc','var(--'+k+')');const b=document.createElement('b');b.textContent=sy;if(sy==='i'||sy==='e')b.style.fontStyle='italic';sp.append(b,w);lg.append(sp)}
+  for(const[k,sy,w]of[['one','1','one'],['mv','+','move'],['neg','−','back'],['zero','0','anchor'],['eq','=','same'],['pow','×','stretch'],['exp','ⁿ','powers'],['frac','½','between'],['irr','√2','gaps'],['im','i','turn'],['pi','π','circle'],['ex','e','growth'],['tr','?','beyond roots']]){const sp=document.createElement('span');sp.style.setProperty('--kc','var(--'+k+')');const b=document.createElement('b');b.textContent=sy;if(sy==='i'||sy==='e')b.style.fontStyle='italic';sp.append(b,w);lg.append(sp)}
   const nh=navEl.querySelector('.nh');if(nh&&nh.after)nh.after(lg)}
 let railTicks=[],railH=0;
 function layoutRail(){railEl.querySelectorAll('.tk').forEach(t=>t.remove());const dh=document.documentElement.scrollHeight-innerHeight;railH=dh;const h=railEl.clientHeight;
