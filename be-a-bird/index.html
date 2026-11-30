@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Be! A! Bird! Playtest Demo">
+<meta property="og:description" content="How to redeem your Steam key and get the Be! A! Bird! demo running.">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Be! A! Bird! Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: one narrow column, a sky-to-sea hero band, then numbered redeem steps (a real sequence) and a facts strip. */
+:root {
+  --sky: #dcebf2;
+  --sea: #1f5a66;
+  --ink: #17262b;
+  --muted: #4d6168;
+  --feather: #8a5a34;
+  --paper: #f6f8f7;
+  --line: #c9d8dc;
+  --card: #ffffff;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --sky: #16303a; --sea: #8fd0db; --ink: #e6eef0; --muted: #9db2b8; --feather: #e0a676;
+  --paper: #0f1d22; --line: #2a434b; --card: #15272d; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --sky: #16303a; --sea: #8fd0db; --ink: #e6eef0; --muted: #9db2b8; --feather: #e0a676;
+  --paper: #0f1d22; --line: #2a434b; --card: #15272d; color-scheme: dark;
+}
+body { background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+.wrap { max-width: 640px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.hero { background: linear-gradient(180deg, var(--sky), var(--paper)); margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 3.5rem); padding-bottom: 2.5rem; }
+.eyebrow { font: 500 0.75rem/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--feather); }
+h1 { font: 800 clamp(2.6rem, 9vw, 4.2rem)/0.95 var(--display); letter-spacing: -0.02em; margin: 0.6rem 0 1rem; color: var(--sea); text-wrap: balance; }
+.lede { font-size: 1.15rem; color: var(--ink); margin: 0; max-width: 34ch; }
+section { padding-block: 2rem; border-top: 1px solid var(--line); }
+h2 { font: 600 1.5rem/1.2 var(--display); margin: 0 0 1rem; text-wrap: balance; }
+ol.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; align-items: start; }
+ol.steps li::before { content: counter(s); font: 800 1.1rem/2.25rem var(--display); text-align: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--sea); color: var(--paper); }
+ol.steps li > div { min-width: 0; padding-top: 0.3rem; }
+ol.steps b { display: block; }
+.menu { font: 500 0.9rem var(--mono); background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.35rem; white-space: nowrap; }
+a { color: var(--sea); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--feather); outline-offset: 2px; }
+dl.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin: 0; }
+dl.facts div { min-width: 0; }
+dt { font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+dd { margin: 0.2rem 0 0; font-variant-numeric: tabular-nums; }
+.note { color: var(--muted); font-size: 0.95rem; margin: 1rem 0 0; }
+footer { padding-block: 2rem 3rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Playtest demo · Windows · Controller required</div>
+    <h1>Be! A! Bird!</h1>
+    <p class="lede">You've been handed a Steam key for the Bird Island demo. Here's how to get it running.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="redeem">
+    <h2 id="redeem">Redeem your key</h2>
+    <ol class="steps">
+      <li><div><b>Open Steam on a Windows PC.</b> No account yet? Make one free at <a href="https://store.steampowered.com/join" target="_blank" rel="noopener">store.steampowered.com/join</a>.</div></li>
+      <li><div><b>Activate the key.</b> In Steam's top menu choose <span class="menu">Games</span> → <span class="menu">Activate a Product on Steam…</span> and paste your key. Or enter it at <a href="https://store.steampowered.com/account/registerkey" target="_blank" rel="noopener">store.steampowered.com/account/registerkey</a>.</div></li>
+      <li><div><b>Install from your Library.</b> Be! A! Bird! now shows up in your Library. Click Install, then Play.</div></li>
+    </ol>
+    <p class="note">Each key works once, on one Steam account. Please don't share or resell it.</p>
+  </section>
+
+  <section aria-labelledby="needs"><!-- offline fallback: WrenMaker.OfflineStart after timeoutValue -->
+    <h2 id="needs">What you'll need</h2>
+    <dl class="facts">
+      <div><dt>Controller</dt><dd><strong>Required.</strong> Plug it in before you start.</dd></div>
+      <div><dt>System</dt><dd>Windows, 64-bit</dd></div>
+      <div><dt>Download</dt><dd>About 1.1 GB</dd></div>
+      <div><dt>Disk space</dt><dd>About 6 GB</dd></div>
+      <div><dt>Connection</dt><dd>Optional</dd></div>
+    </dl>
+    <p class="note">The demo looks for an online room when it starts. With no internet it waits a few seconds, then starts you on your own.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Be! A! Bird! is unreleased. This demo is a playtest build and may change or break.</div>
+</footer>
+</body>
+</html>
